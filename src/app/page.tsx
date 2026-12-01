@@ -60,32 +60,47 @@ export default function Home() {
           <span className="clip-chevron w-20 h-7 bg-orange" />
         </div>
 
-        <div className="relative z-10 h-full flex flex-col justify-end">
-          <div className="mx-auto max-w-[1600px] w-full px-6 xl:px-10 pb-16">
-            <p className="font-display uppercase tracking-[0.25em] text-orange font-semibold text-sm mb-4 text-shadow-hero">
-              Ghana &middot; West Africa
-            </p>
+        <div className="relative z-10 h-full flex flex-col justify-center">
+          <div className="mx-auto max-w-[1600px] w-full px-6 xl:px-10">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="h-px w-10 bg-orange" />
+              <p className="font-display uppercase tracking-[0.25em] text-white/80 text-xs sm:text-sm text-shadow-hero">
+                Beyond Cargo, Toward Possibility
+              </p>
+            </div>
             <h1 className="font-display font-extrabold uppercase leading-[0.96] text-5xl sm:text-6xl lg:text-7xl max-w-3xl text-balance text-shadow-hero">
               Your one-stop partner from sea to site
             </h1>
-            <p className="mt-6 text-white text-lg max-w-xl leading-relaxed text-shadow-hero">
-              Supply. Shipping. Inspection. Integrated services for the
-              maritime, oil &amp; gas, mining and industrial sectors &mdash;
-              delivered by a single, dependable provider.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-9 flex flex-wrap items-center gap-7">
               <Link
                 href="/contact"
                 className="clip-chevron inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white transition-colors"
               >
-                Get A Quote <ArrowRight size={18} />
+                Get A Quote
               </Link>
               <Link
                 href="/services"
-                className="clip-chevron inline-flex items-center gap-2 border-2 border-white/60 text-white font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-2 text-white font-display font-semibold uppercase tracking-wide text-sm hover:text-orange transition-colors text-shadow-hero"
               >
-                Our Services
+                Our Services <ArrowRight size={16} />
               </Link>
+            </div>
+
+            <div className="mt-14 flex items-center gap-4">
+              <span className="text-white/60 text-xs uppercase tracking-[0.2em] font-display font-semibold text-shadow-hero">
+                Registered &amp; Certified
+              </span>
+              <span className="h-4 w-px bg-white/30" />
+              <Image
+                src="/images/ghana-chamber-logo.png"
+                alt="Ghana Chamber of Shipping"
+                width={40}
+                height={40}
+                className="h-8 w-8 object-contain brightness-0 invert opacity-80"
+              />
+              <span className="text-white/60 text-xs uppercase tracking-wide text-shadow-hero hidden sm:inline">
+                Ghana Ship Suppliers Association
+              </span>
             </div>
           </div>
         </div>

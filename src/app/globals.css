@@ -105,6 +105,21 @@ textarea:focus-visible,
   clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
 }
 
+/* Infinite horizontal ticker, used by MarqueeTicker. Registered as a
+   utility so motion-safe:/motion-reduce: variants apply correctly. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 22s linear infinite;
+}
+
 /* Duotone photography treatment (navy shadows → orange highlights),
    defined once as an SVG filter in the root layout. */
 .duotone-photo {
