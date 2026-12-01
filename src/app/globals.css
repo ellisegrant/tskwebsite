@@ -105,18 +105,6 @@ textarea:focus-visible,
   clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
 }
 
-/* Repeating stacked-parallelogram texture, echoing the logo mark.
-   Used as a faint background motif, never as the main content. */
-.chevron-field {
-  background-image: repeating-linear-gradient(
-    115deg,
-    currentColor 0px,
-    currentColor 2px,
-    transparent 2px,
-    transparent 34px
-  );
-}
-
 /* Duotone photography treatment (navy shadows → orange highlights),
    defined once as an SVG filter in the root layout. */
 .duotone-photo {

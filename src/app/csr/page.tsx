@@ -48,16 +48,15 @@ export default function CsrPage() {
           className="object-cover duotone-photo"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/20" />
         <div className="absolute left-6 xl:left-10 bottom-0 hidden sm:flex flex-col gap-2 z-10 opacity-90">
           <span className="clip-chevron w-16 h-6 bg-orange" />
-          <span className="clip-chevron w-16 h-6 bg-white/30" />
+          <span className="clip-chevron w-16 h-6 bg-white/40" />
         </div>
         <div className="relative z-10 mx-auto max-w-[1600px] w-full px-6 xl:px-10 py-16">
-          <p className="font-display uppercase tracking-[0.25em] text-orange font-semibold text-sm mb-4">
+          <p className="font-display uppercase tracking-[0.25em] text-orange font-semibold text-sm mb-4 text-shadow-hero">
             Corporate Social Responsibility
           </p>
-          <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl max-w-3xl leading-tight">
+          <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl max-w-3xl leading-tight text-shadow-hero">
             The Wonɔ Initiative: Uplifting Communities
           </h1>
         </div>

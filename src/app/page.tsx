@@ -113,12 +113,8 @@ export default function Home() {
       </section>
 
       {/* MISSION / PHILOSOPHY — editorial prose */}
-      <section className="relative py-24 bg-paper overflow-hidden">
-        <div
-          className="chevron-field absolute -right-24 top-0 bottom-0 w-80 text-navy/[0.04] pointer-events-none"
-          aria-hidden="true"
-        />
-        <Reveal className="relative mx-auto max-w-4xl px-6 xl:px-10 text-center">
+      <section className="py-24 bg-paper">
+        <Reveal className="mx-auto max-w-4xl px-6 xl:px-10 text-center">
           <p className="font-display uppercase tracking-[0.25em] text-orange-ink font-semibold text-sm mb-6">
             Who We Are
           </p>
@@ -127,8 +123,9 @@ export default function Home() {
           </h2>
           <p className="text-ink/70 text-lg sm:text-xl leading-relaxed">
             TSK Services Limited is your one-stop integrated supply, shipping
-            and inspection services company based in Ghana. We help our
-            clients meet their operational demands, all through a single
+            and inspection services company based in Ghana, with over five
+            years in operation and a footprint across West Africa. We help
+            our clients meet their operational demands, all through a single
             provider &mdash; backed by the experience and expertise of our
             team in serving the maritime, oil and gas, mining and industrial
             sectors.
@@ -218,15 +215,14 @@ export default function Home() {
           className="object-cover duotone-photo"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/55 to-navy/10" />
         <Reveal className="relative z-10 mx-auto max-w-[1600px] w-full px-6 xl:px-10 py-16">
-          <p className="font-display uppercase tracking-[0.25em] text-orange font-semibold text-sm mb-4">
+          <p className="font-display uppercase tracking-[0.25em] text-orange font-semibold text-sm mb-4 text-shadow-hero">
             Corporate Social Responsibility
           </p>
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl max-w-2xl leading-tight mb-5">
+          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl max-w-2xl leading-tight mb-5 text-shadow-hero">
             The Wonɔ Initiative: Uplifting Coastal Communities
           </h2>
-          <p className="text-white/80 max-w-xl leading-relaxed mb-7">
+          <p className="text-white max-w-xl leading-relaxed mb-7 text-shadow-hero">
             Our commitment to service and reliability at sea extends ashore.
             Wonɔ is our flagship ocean literacy programme, equipping young
             people in coastal communities with the knowledge to become
@@ -239,29 +235,6 @@ export default function Home() {
             Learn More <ArrowRight size={18} />
           </Link>
         </Reveal>
-      </section>
-
-      {/* STATS — dark, restrained */}
-      <section className="relative bg-navy text-white overflow-hidden">
-        <div
-          className="chevron-field absolute -left-20 top-0 bottom-0 w-72 text-white/[0.04] pointer-events-none"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-[1600px] px-6 xl:px-10 py-14 grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/10">
-          {[
-            ["5+", "Years in operation"],
-            ["West Africa", "Regional footprint"],
-            ["24/7", "365 days a year"],
-            ["2", "Industry associations"],
-          ].map(([stat, label]) => (
-            <div key={label} className="text-center px-4">
-              <p className="font-display font-extrabold text-3xl sm:text-4xl text-orange">
-                {stat}
-              </p>
-              <p className="text-white/70 text-sm mt-1">{label}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* INDUSTRIES — text-forward tag list */}

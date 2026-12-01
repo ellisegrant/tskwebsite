@@ -160,12 +160,8 @@ export default function AboutPage() {
       </section>
 
       {/* LEADERSHIP — teaser */}
-      <section className="relative py-20 bg-navy text-white overflow-hidden">
-        <div
-          className="chevron-field absolute -right-20 top-0 bottom-0 w-72 text-white/[0.04] pointer-events-none"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-[1600px] px-6 xl:px-10">
+      <section className="py-20 bg-navy text-white">
+        <div className="mx-auto max-w-[1600px] px-6 xl:px-10">
           <Reveal className="flex items-end justify-between flex-wrap gap-4 mb-14">
             <div>
               <p className="font-display uppercase tracking-[0.2em] text-orange font-semibold text-sm mb-3">
