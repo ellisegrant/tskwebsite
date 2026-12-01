@@ -45,7 +45,7 @@ export default function Header() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={`text-sm font-semibold uppercase tracking-wide transition-colors ${
-                    active ? "text-orange" : "text-white/85 hover:text-white"
+                    active ? "text-orange" : "text-white/85 hover:text-white active:text-orange"
                   }`}
                 >
                   {link.label}
@@ -64,18 +64,24 @@ export default function Header() {
           </div>
 
           <button
-            className="lg:hidden p-2 text-white"
+            className="lg:hidden p-2 text-white active:text-orange"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-nav"
           >
             {open ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
       </div>
 
-      {open && (
-        <div className="lg:hidden border-t border-white/10 bg-navy/95 backdrop-blur-xl">
+      {/* Kept mounted (not conditionally rendered) so aria-controls always
+          resolves to a real element, per the WAI-ARIA disclosure pattern. */}
+      <div
+        id="mobile-nav"
+        hidden={!open}
+        className="lg:hidden border-t border-white/10 bg-navy/95 backdrop-blur-xl"
+      >
           <nav className="flex flex-col px-6 py-4">
             <Link
               href="/"
@@ -118,8 +124,7 @@ export default function Header() {
               Get A Quote
             </Link>
           </nav>
-        </div>
-      )}
+      </div>
     </header>
   );
 }

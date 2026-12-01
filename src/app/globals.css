@@ -57,6 +57,26 @@ textarea:focus-visible,
   outline-offset: 2px;
 }
 
+/* ---------------------------------------------------------------
+   Component states (IBM Carbon convention: every interactive element
+   documents Enabled / Hover / Focus / Active / Disabled explicitly —
+   per-instance hover is set inline per component; this covers the
+   missing systemic Active/pressed state for every brand button at
+   once, rather than hand-editing each one).
+   ----------------------------------------------------------------*/
+a.clip-chevron:active,
+button.clip-chevron:active {
+  transform: scale(0.97);
+  filter: brightness(0.92);
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* Skip-to-content link, visible only on keyboard focus */
 .skip-link {
   position: absolute;

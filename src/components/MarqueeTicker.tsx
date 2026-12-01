@@ -14,9 +14,9 @@ export default function MarqueeTicker({
   items?: string[];
 }) {
   return (
-    <div className="bg-orange overflow-hidden py-3.5 border-y-2 border-navy">
+    <div className="group bg-orange overflow-hidden py-3.5 border-y-2 border-navy">
       <div
-        className="flex items-center gap-10 whitespace-nowrap motion-safe:animate-marquee motion-reduce:flex-wrap motion-reduce:justify-center"
+        className="flex items-center gap-10 whitespace-nowrap motion-safe:animate-marquee motion-reduce:flex-wrap motion-reduce:justify-center group-hover:[animation-play-state:paused]"
         aria-hidden="true"
       >
         {[...items, ...items, ...items].map((item, i) => (
