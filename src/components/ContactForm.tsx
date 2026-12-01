@@ -113,7 +113,7 @@ export default function ContactForm() {
       </div>
       <button
         type="submit"
-        className="clip-chevron inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-8 py-4 hover:bg-navy-deep active:bg-navy-deep active:scale-[0.98] transition-all"
+        className="btn inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-8 py-4 hover:bg-navy-deep transition-colors"
       >
         Send Message <Send size={18} />
       </button>

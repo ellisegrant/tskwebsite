@@ -130,7 +130,7 @@ export default function ShippingPage() {
           </h2>
           <Link
             href="/contact"
-            className="clip-chevron inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-8 py-4 hover:bg-navy-deep transition-colors whitespace-nowrap"
+            className="btn inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-8 py-4 hover:bg-navy-deep transition-colors whitespace-nowrap"
           >
             Get A Shipping Quote <ArrowRight size={18} />
           </Link>

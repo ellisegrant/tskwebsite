@@ -97,7 +97,7 @@ export default function AboutPage() {
             <div className="mt-9 flex flex-wrap items-center gap-7">
               <Link
                 href="/contact"
-                className="clip-chevron inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white transition-colors"
+                className="btn inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white transition-colors"
               >
                 Get A Quote
               </Link>
@@ -162,7 +162,7 @@ export default function AboutPage() {
                   </p>
                   <Link
                     href="/why-tsk"
-                    className="clip-chevron mt-6 inline-flex items-center justify-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide text-sm px-6 py-3 hover:bg-navy-deep transition-colors self-start"
+                    className="btn mt-6 inline-flex items-center justify-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide text-sm px-6 py-3 hover:bg-navy-deep transition-colors self-start"
                   >
                     Why TSK <ArrowRight size={16} />
                   </Link>
@@ -341,7 +341,7 @@ export default function AboutPage() {
                   href="/team"
                   className="group block border border-white/15 p-8 hover:border-orange transition-colors h-full"
                 >
-                  <span className="clip-chevron bg-orange text-navy font-display font-extrabold text-xl flex items-center justify-center w-14 h-14 mb-6 group-hover:bg-white transition-colors">
+                  <span className="bg-orange text-navy font-display font-extrabold text-xl flex items-center justify-center w-14 h-14 mb-6 group-hover:bg-white transition-colors">
                     {p.name
                       .split(" ")
                       .map((w) => w[0])
@@ -386,7 +386,7 @@ export default function AboutPage() {
             </p>
             <Link
               href="/csr"
-              className="clip-chevron inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-7 py-3.5 hover:bg-navy-deep transition-colors"
+              className="btn inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-7 py-3.5 hover:bg-navy-deep transition-colors"
             >
               Learn More <ArrowRight size={18} />
             </Link>

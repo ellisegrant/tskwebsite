@@ -74,7 +74,7 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap items-center gap-7">
               <Link
                 href="/contact"
-                className="clip-chevron inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white transition-colors"
+                className="btn inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white transition-colors"
               >
                 Get A Quote
               </Link>
@@ -197,7 +197,7 @@ export default function Home() {
                   className="group grid sm:grid-cols-[100px_1fr_auto] items-center gap-6 sm:gap-10 py-10 border-b border-navy/15 hover:bg-mist transition-colors px-2 -mx-2"
                 >
                   <span className="relative inline-flex items-center justify-center">
-                    <span className="clip-chevron absolute inset-0 bg-navy/5 group-hover:bg-orange/15 transition-colors" />
+                    <span className="absolute inset-0 bg-navy/5 group-hover:bg-orange/15 transition-colors" />
                     <span className="relative font-display text-4xl font-extrabold text-navy py-3">
                       {n}
                     </span>
@@ -245,7 +245,7 @@ export default function Home() {
           </p>
           <Link
             href="/csr"
-            className="clip-chevron inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white transition-colors"
+            className="btn inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white transition-colors"
           >
             Learn More <ArrowRight size={18} />
           </Link>
@@ -266,7 +266,7 @@ export default function Home() {
               <Link
                 key={ind}
                 href="/industries"
-                className="clip-chevron font-display uppercase text-base sm:text-lg font-semibold text-navy border-2 border-navy/20 px-6 py-2.5 hover:bg-navy hover:text-white hover:border-navy transition-colors"
+                className="btn font-display uppercase text-base sm:text-lg font-semibold text-navy border-2 border-navy/20 px-6 py-2.5 hover:bg-navy hover:text-white hover:border-navy transition-colors"
               >
                 {ind}
               </Link>
@@ -284,7 +284,7 @@ export default function Home() {
           </h2>
           <Link
             href="/contact"
-            className="clip-chevron inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-10 py-4 hover:bg-navy-deep transition-colors"
+            className="btn inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-10 py-4 hover:bg-navy-deep transition-colors"
           >
             Talk To Us <ArrowRight size={18} />
           </Link>

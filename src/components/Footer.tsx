@@ -60,7 +60,7 @@ export default function Footer() {
           </p>
           <Link
             href="/contact"
-            className="clip-chevron shrink-0 inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-7 py-3.5 hover:bg-navy-deep transition-colors"
+            className="btn shrink-0 inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-7 py-3.5 hover:bg-navy-deep transition-colors"
           >
             Get In Touch <ChevronRight size={18} />
           </Link>

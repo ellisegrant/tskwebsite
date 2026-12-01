@@ -59,7 +59,7 @@ export default function ServicesPage() {
                   className="group grid sm:grid-cols-[100px_1fr_auto] items-center gap-6 sm:gap-10 py-12 border-b border-navy/15 hover:bg-mist transition-colors px-2 -mx-2"
                 >
                   <span className="relative inline-flex items-center justify-center">
-                    <span className="clip-chevron absolute inset-0 bg-navy/5 group-hover:bg-orange/15 transition-colors" />
+                    <span className="absolute inset-0 bg-navy/5 group-hover:bg-orange/15 transition-colors" />
                     <span className="relative font-display text-4xl font-extrabold text-navy py-3">
                       {n}
                     </span>

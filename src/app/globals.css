@@ -65,7 +65,9 @@ textarea:focus-visible,
    once, rather than hand-editing each one).
    ----------------------------------------------------------------*/
 a.clip-chevron:active,
-button.clip-chevron:active {
+button.clip-chevron:active,
+a.btn:active,
+button.btn:active {
   transform: scale(0.97);
   filter: brightness(0.92);
 }

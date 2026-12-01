@@ -57,7 +57,7 @@ export default function Header() {
           <div className="hidden lg:block">
             <Link
               href="/contact"
-              className="clip-chevron inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide text-sm px-7 py-2.5 hover:bg-white transition-colors"
+              className="btn inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide text-sm px-7 py-2.5 hover:bg-white transition-colors"
             >
               Get A Quote
             </Link>
@@ -119,7 +119,7 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="clip-chevron mt-4 inline-flex items-center justify-center bg-orange text-navy font-display font-bold uppercase tracking-wide text-sm px-6 py-3"
+              className="btn mt-4 inline-flex items-center justify-center bg-orange text-navy font-display font-bold uppercase tracking-wide text-sm px-6 py-3"
             >
               Get A Quote
             </Link>

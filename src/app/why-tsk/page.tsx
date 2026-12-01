@@ -103,7 +103,7 @@ export default function WhyTskPage() {
           </h2>
           <Link
             href="/contact"
-            className="clip-chevron inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-4 hover:bg-white transition-colors whitespace-nowrap"
+            className="btn inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-4 hover:bg-white transition-colors whitespace-nowrap"
           >
             Get a Quote <ArrowRight size={18} />
           </Link>
