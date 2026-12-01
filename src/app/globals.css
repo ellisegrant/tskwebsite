@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-navy: #010066;
+  --color-navy-deep: #00003d;
+  --color-blue: #003399;
+  --color-blue-light: #e8edfb;
+  --color-orange: #fe9900;
+  --color-orange-dark: #d97e00;
+  /* WCAG AA-safe (4.79:1 on white) variant of the brand orange,
+     for text/icons on light backgrounds — the raw orange only
+     passes contrast on dark backgrounds. */
+  --color-orange-ink: #a56300;
+  --color-ink: #0a0f1f;
+  --color-paper: #ffffff;
+  --color-mist: #f5f6fa;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--color-navy);
+  --color-navy-deep: var(--color-navy-deep);
+  --color-blue: var(--color-blue);
+  --color-blue-light: var(--color-blue-light);
+  --color-orange: var(--color-orange);
+  --color-orange-dark: var(--color-orange-dark);
+  --color-orange-ink: var(--color-orange-ink);
+  --color-ink: var(--color-ink);
+  --color-paper: var(--color-paper);
+  --color-mist: var(--color-mist);
+  --font-display: var(--font-barlow-condensed);
+  --font-sans: var(--font-work-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Visible keyboard-focus ring everywhere (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+/* Skip-to-content link, visible only on keyboard focus */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-orange);
+  color: var(--color-navy);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Keeps white hero text readable directly over bright video/photo
+   without needing a dark scrim layer on top of the footage. */
+.text-shadow-hero {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------------------------------------------------------------
+   Brand shape language — the TSK mark is three skewed parallelograms.
+   These utilities reuse that exact angle everywhere a rectangle would
+   otherwise appear (buttons, frames, badges) so the UI reads as this
+   brand's, not a generic template's.
+   ----------------------------------------------------------------*/
+.clip-chevron {
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+
+.clip-chevron-r {
+  /* mirrored, for shapes that should lean the other way */
+  clip-path: polygon(0 0, 92% 0, 100% 100%, 8% 100%);
+}
+
+/* For elements pinned flush to the viewport's right edge: only the
+   inner (left) edge gets the brand angle, the outer edge stays flat. */
+.clip-flag-left {
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Repeating stacked-parallelogram texture, echoing the logo mark.
+   Used as a faint background motif, never as the main content. */
+.chevron-field {
+  background-image: repeating-linear-gradient(
+    115deg,
+    currentColor 0px,
+    currentColor 2px,
+    transparent 2px,
+    transparent 34px
+  );
+}
+
+/* Duotone photography treatment (navy shadows → orange highlights),
+   defined once as an SVG filter in the root layout. */
+.duotone-photo {
+  filter: url(#tsk-duotone);
+}
+
+/* Scroll-reveal: content is visible by default (no JS / reduced-motion
+   / no-IntersectionObserver fallback), then this class hides it just
+   before JS reveals it on intersection. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
