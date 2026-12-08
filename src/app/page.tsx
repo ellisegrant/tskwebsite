@@ -1,295 +1,258 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Reveal from "@/components/Reveal";
+import { ArrowRight } from "lucide-react";
 import HeroVideoCarousel, { HeroStaticFallback } from "@/components/HeroVideoCarousel";
+import { SectionHeading, ContactBand } from "@/components/ui";
 
-const QUICK_LINKS = [
-  { href: "/contact", label: "Get A Quote" },
-  { href: "/services", label: "Our Services" },
-  { href: "/industries", label: "Industries We Serve" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Visit Us" },
+const FACTS = [
+  { value: "5+", label: "Years in operation" },
+  { value: "24/7", label: "Operations desk, 365 days a year" },
+  { value: "3", label: "Integrated service lines" },
+  { value: "9", label: "Industries served" },
 ];
 
-const FOCAL_AREAS = [
+const SERVICES = [
   {
-    n: "01",
-    title: "Supply",
-    copy: "Quality-assured marine, offshore and industrial supplies, delivered to vessels, rigs and sites — from marine fuels and lubricants to PPE, tools and spare parts.",
+    title: "Marine & industrial supply",
+    copy: "Quality-assured supplies delivered to vessels, rigs and sites: marine fuels and lubricants, PPE, tools, provisions and spare parts.",
     href: "/services/supply",
+    image: "/images/supply-warehouse.jpg",
+    alt: "Forklift moving stock in a TSK supply warehouse",
   },
   {
-    n: "02",
-    title: "Shipping",
-    copy: "Customised freight solutions by sea, land and air, with customs support, cargo handling and tracking from supplier to final destination.",
+    title: "Shipping & logistics",
+    copy: "Freight by sea, land and air, with customs clearance, cargo handling and tracking from supplier to final destination.",
     href: "/services/shipping",
+    image: "/images/hero-ship.jpg",
+    alt: "Container vessel being loaded at port",
   },
   {
-    n: "03",
-    title: "Inspection",
-    copy: "Cargo and ship inspection for shipowners, charterers, traders and agents — with clear, qualified reports every party can rely on.",
+    title: "Cargo & ship inspection",
+    copy: "Independent inspection for shipowners, charterers, traders and agents, with clear, qualified reports every party can rely on.",
     href: "/services/inspection",
+    image: "/images/inspection-dock.jpg",
+    alt: "Inspector examining a vessel's hull at the dock",
   },
 ];
 
 const INDUSTRIES = [
   "Maritime",
-  "Oil & Gas",
+  "Oil & gas",
   "Mining",
   "Construction",
   "Manufacturing",
   "Hospitality",
   "Education",
   "Healthcare",
-  "Government & Public Sector",
+  "Government & public sector",
 ];
 
 export default function Home() {
   return (
     <>
-      {/* HERO — full-bleed, bottom-anchored, two-video crossfade */}
-      <section className="relative h-[86vh] min-h-[560px] text-white overflow-hidden">
+      {/* HERO */}
+      <section className="relative h-[78vh] min-h-[520px] max-h-[760px] text-white overflow-hidden bg-navy-deep">
         <HeroVideoCarousel />
         <HeroStaticFallback />
-
-        {/* Brand chevrons, echoing the logo mark, stacked bottom-right of the hero */}
-        <div className="absolute right-6 xl:right-10 bottom-0 hidden sm:flex flex-col gap-2 z-10 opacity-90">
-          <span className="clip-chevron w-20 h-7 bg-orange" />
-          <span className="clip-chevron w-20 h-7 bg-white/40" />
-          <span className="clip-chevron w-20 h-7 bg-orange" />
-        </div>
-
-        <div className="relative z-10 h-full flex flex-col justify-center">
-          <div className="mx-auto max-w-[1600px] w-full px-6 xl:px-10">
-            <div className="flex items-center gap-3 mb-5">
-              <span className="h-px w-10 bg-orange" />
-              <p className="font-display uppercase tracking-[0.25em] text-white/80 text-xs sm:text-sm text-shadow-hero">
-                Beyond Cargo, Toward Possibility
-              </p>
-            </div>
-            <h1 className="font-display font-extrabold uppercase leading-[0.96] text-5xl sm:text-6xl lg:text-7xl max-w-3xl text-balance text-shadow-hero">
-              Your one-stop partner from sea to site
-            </h1>
-            <div className="mt-9 flex flex-wrap items-center gap-7">
-              <Link
-                href="/contact"
-                className="btn inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white transition-colors"
-              >
-                Get A Quote
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 text-white font-display font-semibold uppercase tracking-wide text-sm hover:text-orange transition-colors text-shadow-hero"
-              >
-                Our Services <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            <div className="mt-14 flex items-center gap-4">
-              <span className="text-white/60 text-xs uppercase tracking-[0.2em] font-display font-semibold text-shadow-hero">
-                Registered &amp; Certified
-              </span>
-              <span className="h-4 w-px bg-white/30" />
-              <Image
-                src="/images/ghana-chamber-logo.png"
-                alt="Ghana Chamber of Shipping"
-                width={40}
-                height={40}
-                className="h-8 w-8 object-contain brightness-0 invert opacity-80"
-              />
-              <span className="text-white/60 text-xs uppercase tracking-wide text-shadow-hero hidden sm:inline">
-                Ghana Ship Suppliers Association
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* QUICK LINKS BAR */}
-      <section className="border-b border-navy/10 bg-paper overflow-x-auto">
-        <nav
-          aria-label="Quick links"
-          className="mx-auto max-w-[1600px] px-6 xl:px-10 flex items-stretch divide-x divide-navy/10 min-w-max lg:min-w-0"
-        >
-          {QUICK_LINKS.map((l, i) => (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-navy-deep/90 via-navy-deep/60 to-navy-deep/10"
+        />
+        <div className="relative z-10 h-full mx-auto max-w-[1280px] px-6 flex flex-col justify-center">
+          <p className="text-sm sm:text-base font-medium text-white/80 mb-5">
+            Supply &middot; Shipping &middot; Inspection
+          </p>
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.1] tracking-tight max-w-3xl text-balance">
+            One accountable partner for maritime and industrial operations in West Africa
+          </h1>
+          <p className="mt-6 text-lg text-white/85 max-w-2xl leading-relaxed">
+            From vessel supply to freight and independent inspection, TSK Services
+            supports shipowners, operators and project sites from our base in Tema, Ghana.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-4">
             <Link
-              key={`${l.label}-${i}`}
-              href={l.href}
-              className="group flex items-center gap-2 py-5 pr-8 first:pl-0 lg:flex-1 lg:justify-center whitespace-nowrap"
+              href="/contact"
+              className="inline-flex items-center bg-white text-navy font-medium px-6 py-3 rounded-sm hover:bg-mist transition-colors"
             >
-              <span className="font-display uppercase text-sm font-semibold tracking-wide text-navy group-hover:text-orange-ink transition-colors">
-                {l.label}
-              </span>
-              <ArrowUpRight size={15} className="text-orange-ink opacity-0 group-hover:opacity-100 transition-opacity" />
+              Request a quote
             </Link>
-          ))}
-        </nav>
-      </section>
-
-      {/* MISSION / PHILOSOPHY — editorial prose */}
-      <section className="py-24 bg-paper">
-        <Reveal className="mx-auto max-w-4xl px-6 xl:px-10 text-center">
-          <p className="font-display uppercase tracking-[0.25em] text-orange-ink font-semibold text-sm mb-6">
-            Who We Are
-          </p>
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-navy mb-8 leading-tight">
-            Uncomplicating supply, shipping and inspection, every day
-          </h2>
-          <p className="text-ink/70 text-lg sm:text-xl leading-relaxed">
-            TSK Services Limited is your one-stop integrated supply, shipping
-            and inspection services company based in Ghana, with over five
-            years in operation and a footprint across West Africa. We help
-            our clients meet their operational demands, all through a single
-            provider &mdash; backed by the experience and expertise of our
-            team in serving the maritime, oil and gas, mining and industrial
-            sectors.
-          </p>
-          <p className="text-ink/70 text-lg sm:text-xl leading-relaxed mt-6">
-            Our goal is to provide dependable, tailored solutions wherever
-            and whenever our clients need them. We are open 24 hours a day,
-            365 days a year.
-          </p>
-        </Reveal>
-      </section>
-
-      {/* CERTIFIED STRIP */}
-      <section className="py-10 border-y border-navy/10 bg-mist">
-        <div className="mx-auto max-w-[1600px] px-6 xl:px-10 flex flex-wrap items-center justify-center gap-x-16 gap-y-6">
-          <div className="flex items-center gap-3 grayscale opacity-70">
-            <Image
-              src="/images/ghana-chamber-logo.png"
-              alt="Ghana Chamber of Shipping"
-              width={56}
-              height={56}
-              className="h-12 w-12 object-contain"
-            />
-            <span className="font-display uppercase text-sm font-semibold tracking-wide text-navy">
-              Ghana Chamber of Shipping
-            </span>
-          </div>
-          <div className="h-10 w-px bg-navy/15 hidden sm:block" />
-          <span className="font-display uppercase text-sm font-semibold tracking-wide text-navy opacity-70">
-            Registered Member, Ghana Ship Suppliers Association
-          </span>
-        </div>
-      </section>
-
-      {/* FOCAL AREAS — editorial numbered list, not cards */}
-      <section className="py-24 bg-paper">
-        <div className="mx-auto max-w-[1600px] px-6 xl:px-10">
-          <Reveal className="flex items-end justify-between flex-wrap gap-4 mb-14">
-            <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-navy leading-tight">
-              What we do
-            </h2>
             <Link
               href="/services"
-              className="hidden sm:inline-flex items-center gap-2 font-display font-bold uppercase text-sm text-navy border-b-2 border-orange pb-1"
+              className="inline-flex items-center gap-2 border border-white/60 text-white font-medium px-6 py-3 rounded-sm hover:bg-white/10 transition-colors"
             >
-              All Services <ArrowRight size={16} />
+              Explore our services <ArrowRight size={16} aria-hidden="true" />
             </Link>
-          </Reveal>
-          <div className="border-t border-navy/15">
-            {FOCAL_AREAS.map(({ n, title, copy, href }, i) => (
-              <Reveal key={n} delay={i * 90}>
-                <Link
-                  href={href}
-                  className="group grid sm:grid-cols-[100px_1fr_auto] items-center gap-6 sm:gap-10 py-10 border-b border-navy/15 hover:bg-mist transition-colors px-2 -mx-2"
-                >
-                  <span className="relative inline-flex items-center justify-center">
-                    <span className="absolute inset-0 bg-navy/5 group-hover:bg-orange/15 transition-colors" />
-                    <span className="relative font-display text-4xl font-extrabold text-navy py-3">
-                      {n}
-                    </span>
-                  </span>
-                  <div>
-                    <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-navy mb-2">
-                      {title}
-                    </h3>
-                    <p className="text-ink/65 leading-relaxed max-w-2xl">
-                      {copy}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    size={28}
-                    className="hidden sm:block text-navy/30 group-hover:text-orange-ink group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"
+          </div>
+        </div>
+      </section>
+
+      {/* KEY FACTS */}
+      <section aria-label="TSK at a glance" className="border-b border-line">
+        <dl className="mx-auto max-w-[1280px] px-6 grid grid-cols-2 lg:grid-cols-4">
+          {FACTS.map((f, i) => (
+            <div
+              key={f.label}
+              className={`flex flex-col-reverse justify-end py-8 lg:py-10 px-4 first:pl-0 lg:px-8 ${
+                i > 0 ? "lg:border-l border-line" : ""
+              } ${i % 2 === 1 ? "border-l border-line lg:border-l" : ""} ${
+                i >= 2 ? "border-t lg:border-t-0 border-line" : ""
+              } ${i === 2 ? "pl-0 lg:pl-8" : ""}`}
+            >
+              <dt className="mt-1.5 text-slate">{f.label}</dt>
+              <dd className="text-4xl font-semibold text-navy tracking-tight">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* INTRODUCTION */}
+      <section className="py-20 lg:py-28">
+        <div className="mx-auto max-w-[1280px] px-6 grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-20">
+          <SectionHeading
+            kicker="Who we are"
+            title="A single provider for supply, logistics and inspection"
+          />
+          <div className="text-lg text-slate leading-relaxed space-y-5">
+            <p>
+              TSK Services Limited is an integrated supply, shipping and inspection
+              company based in Ghana, with more than five years in operation and
+              clients across West Africa. We serve the maritime, oil and gas, mining
+              and industrial sectors.
+            </p>
+            <p>
+              Working with one provider means one point of contact, one set of
+              standards and clear accountability, from the first request through to
+              delivery or final report.
+            </p>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 text-navy font-medium hover:underline underline-offset-4"
+            >
+              About TSK <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="py-20 lg:py-28 bg-mist">
+        <div className="mx-auto max-w-[1280px] px-6">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+            <SectionHeading kicker="Our services" title="What we do" />
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 text-navy font-medium hover:underline underline-offset-4"
+            >
+              View all services <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-8 md:grid-cols-3">
+            {SERVICES.map((s) => (
+              <article key={s.href} className="group bg-paper border border-line flex flex-col">
+                <div className="relative aspect-[3/2] overflow-hidden">
+                  <Image
+                    src={s.image}
+                    alt={s.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(min-width: 768px) 33vw, 100vw"
                   />
-                </Link>
-              </Reveal>
+                </div>
+                <div className="p-7 flex flex-col flex-1">
+                  <h3 className="text-xl font-semibold text-navy mb-3">
+                    <Link href={s.href} className="after:absolute after:inset-0 relative">
+                      {s.title}
+                    </Link>
+                  </h3>
+                  <p className="text-slate leading-relaxed flex-1">{s.copy}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-navy font-medium group-hover:underline underline-offset-4">
+                    Learn more <ArrowRight size={16} aria-hidden="true" />
+                  </span>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FEATURED STORY — Wonɔ CSR */}
-      <section className="relative min-h-[560px] text-white overflow-hidden flex items-end">
-        <Image
-          src="/images/csr-handover.jpg"
-          alt="TSK Services team delivering learning materials to a coastal school community through the Wonɔ initiative"
-          fill
-          className="object-cover duotone-photo"
-          sizes="100vw"
-        />
-        <Reveal className="relative z-10 mx-auto max-w-[1600px] w-full px-6 xl:px-10 py-16">
-          <p className="font-display uppercase tracking-[0.25em] text-orange font-semibold text-sm mb-4 text-shadow-hero">
-            Corporate Social Responsibility
-          </p>
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl max-w-2xl leading-tight mb-5 text-shadow-hero">
-            The Wonɔ Initiative: Uplifting Coastal Communities
-          </h2>
-          <p className="text-white max-w-xl leading-relaxed mb-7 text-shadow-hero">
-            Our commitment to service and reliability at sea extends ashore.
-            Wonɔ is our flagship ocean literacy programme, equipping young
-            people in coastal communities with the knowledge to become
-            informed, engaged ocean stewards.
-          </p>
-          <Link
-            href="/csr"
-            className="btn inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-3.5 hover:bg-white transition-colors"
-          >
-            Learn More <ArrowRight size={18} />
-          </Link>
-        </Reveal>
-      </section>
-
-      {/* INDUSTRIES — text-forward tag list */}
-      <section className="py-24 bg-paper">
-        <Reveal className="mx-auto max-w-[1600px] px-6 xl:px-10">
-          <p className="font-display uppercase tracking-[0.25em] text-orange-ink font-semibold text-sm mb-4 text-center">
-            Industries We Serve
-          </p>
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-navy mb-12 text-center">
-            Built for complex, demanding operations
-          </h2>
-          <div className="flex flex-wrap justify-center gap-x-3 gap-y-4 max-w-5xl mx-auto">
-            {INDUSTRIES.map((ind) => (
-              <Link
-                key={ind}
-                href="/industries"
-                className="btn font-display uppercase text-base sm:text-lg font-semibold text-navy border-2 border-navy/20 px-6 py-2.5 hover:bg-navy hover:text-white hover:border-navy transition-colors"
-              >
-                {ind}
-              </Link>
-            ))}
+      {/* INDUSTRIES */}
+      <section className="py-20 lg:py-28">
+        <div className="mx-auto max-w-[1280px] px-6 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <div>
+            <SectionHeading kicker="Industries" title="Sectors we support" />
+            <p className="mt-5 text-lg text-slate leading-relaxed">
+              Our teams work to the operational, safety and regulatory requirements
+              of each sector we serve.
+            </p>
+            <Link
+              href="/industries"
+              className="mt-6 inline-flex items-center gap-2 text-navy font-medium hover:underline underline-offset-4"
+            >
+              Industries overview <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
-        </Reveal>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-line">
+            {INDUSTRIES.map((ind) => (
+              <li key={ind} className="border-b border-line py-4 pr-4 text-ink font-medium">
+                {ind}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* CTA BAND */}
-      <section className="bg-mist border-t border-navy/10">
-        <Reveal className="mx-auto max-w-[1600px] px-6 xl:px-10 py-20 text-center">
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-navy max-w-3xl mx-auto leading-tight mb-8">
-            Ready to move your cargo, source your supplies, or get an
-            inspection done right?
-          </h2>
-          <Link
-            href="/contact"
-            className="btn inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-10 py-4 hover:bg-navy-deep transition-colors"
-          >
-            Talk To Us <ArrowRight size={18} />
-          </Link>
-        </Reveal>
+      {/* SUSTAINABILITY */}
+      <section className="bg-mist">
+        <div className="mx-auto max-w-[1280px] grid lg:grid-cols-2">
+          <div className="relative min-h-[320px] lg:min-h-[520px]">
+            <Image
+              src="/images/csr-handover.jpg"
+              alt="TSK staff handing over learning materials to a coastal school through the Wonɔ initiative"
+              fill
+              className="object-cover"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+          </div>
+          <div className="px-6 py-16 lg:px-16 lg:py-20 flex flex-col justify-center">
+            <SectionHeading
+              kicker="Sustainability"
+              title="The Wonɔ initiative: ocean literacy for coastal communities"
+            />
+            <p className="mt-5 text-lg text-slate leading-relaxed">
+              Wonɔ is our flagship community programme. It gives young people in
+              Ghana&apos;s coastal communities the knowledge to understand and look
+              after the ocean their livelihoods depend on.
+            </p>
+            <Link
+              href="/csr"
+              className="mt-7 inline-flex items-center gap-2 text-navy font-medium hover:underline underline-offset-4"
+            >
+              Read about Wonɔ <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </section>
+
+      {/* MEMBERSHIPS */}
+      <section aria-label="Memberships" className="border-b border-line">
+        <div className="mx-auto max-w-[1280px] px-6 py-10 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-12">
+          <p className="text-sm font-semibold text-slate shrink-0">Memberships</p>
+          <div className="flex items-center gap-4">
+            <Image
+              src="/images/ghana-chamber-logo.png"
+              alt=""
+              width={570}
+              height={480}
+              className="h-12 w-auto"
+            />
+            <span className="text-ink font-medium">Ghana Chamber of Shipping</span>
+          </div>
+          <span className="hidden sm:block h-8 w-px bg-line" aria-hidden="true" />
+          <span className="text-ink font-medium">Ghana Ship Suppliers Association, registered member</span>
+        </div>
+      </section>
+
+      <ContactBand />
     </>
   );
 }

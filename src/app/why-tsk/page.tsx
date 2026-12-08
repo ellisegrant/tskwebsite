@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Award } from "lucide-react";
-import Reveal from "@/components/Reveal";
+import Image from "next/image";
+import { Container, PageHeader, ContactBand, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Why TSK",
@@ -12,103 +11,84 @@ export const metadata: Metadata = {
 const REASONS = [
   {
     title: "One provider for supply, shipping and inspection",
-    copy: "No juggling multiple vendors. We manage the full chain, from sourcing to final delivery to independent verification.",
+    copy: "One point of contact manages the full chain, from sourcing to final delivery to independent verification.",
   },
   {
-    title: "Worldwide sourcing and delivery",
-    copy: "Global reach backed by local, on-the-ground execution across Ghana and West Africa.",
+    title: "Worldwide sourcing, local execution",
+    copy: "International sourcing backed by on-the-ground teams across Ghana and West Africa.",
   },
   {
-    title: "Ready stock availability",
-    copy: "Common marine, offshore and industrial items held and ready, so urgent needs don't wait on procurement cycles.",
+    title: "Ready stock",
+    copy: "Common marine, offshore and industrial items are held ready, so urgent needs don't wait on procurement cycles.",
   },
   {
-    title: "Fast customer fulfilment",
-    copy: "Rapid-response delivery to vessels, rigs and sites, matched to your deadline.",
+    title: "Fast fulfilment",
+    copy: "Rapid-response delivery to vessels, rigs and sites, planned around your deadline.",
   },
   {
-    title: "Quality-assured products from trusted manufacturers",
-    copy: "Every item we supply is sourced from manufacturers we trust, so you can trust what arrives.",
+    title: "Quality-assured products",
+    copy: "Supplies are sourced from established manufacturers, so you can rely on what arrives.",
   },
   {
-    title: "Competitive pricing",
-    copy: "Strict, transparent financial management keeps costs clear and fair, without compromising on quality.",
+    title: "Transparent pricing",
+    copy: "Clear, itemised costs and strict financial controls, without compromising on quality.",
+  },
+];
+
+const MEMBERSHIPS = [
+  {
+    name: "Ghana Chamber of Shipping",
+    detail: "Registered member. The Chamber is an associate member of the International Chamber of Shipping.",
+    logo: "/images/ghana-chamber-logo.png",
+  },
+  {
+    name: "Ghana Ship Suppliers Association",
+    detail: "Registered member.",
   },
 ];
 
 export default function WhyTskPage() {
   return (
     <>
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-[1600px] px-6 xl:px-10 py-16 sm:py-20">
-          <p className="font-display uppercase tracking-[0.2em] text-orange font-semibold text-sm mb-3">
-            Why TSK?
-          </p>
-          <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl max-w-3xl leading-tight">
-            A dependable partner, built on trust
-          </h1>
-        </div>
-      </section>
+      <PageHeader
+        title="Why clients choose TSK"
+        intro="What working with a single, accountable provider means in practice."
+        crumbs={[{ label: "Why TSK" }]}
+      />
 
-      <section className="py-20 bg-paper">
-        <div className="mx-auto max-w-5xl px-6 xl:px-10">
-          {REASONS.map(({ title, copy }, i) => (
-            <Reveal key={title} delay={i * 70}>
-              <div className="grid sm:grid-cols-[auto_1fr] gap-6 sm:gap-10 py-9 border-b border-navy/15 first:pt-0 items-center">
-                <span className="clip-chevron bg-navy text-white font-display font-extrabold text-3xl flex items-center justify-center w-20 h-16">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-display font-bold uppercase text-2xl sm:text-3xl text-navy mb-3 leading-tight">
-                    {title}
-                  </h3>
-                  <p className="text-ink/70 leading-relaxed max-w-2xl">{copy}</p>
-                </div>
+      <section className="py-20 lg:py-24">
+        <Container>
+          <div className="grid gap-px bg-line border border-line sm:grid-cols-2 lg:grid-cols-3">
+            {REASONS.map(({ title, copy }) => (
+              <div key={title} className="bg-paper p-8">
+                <h2 className="text-xl font-semibold text-navy mb-3">{title}</h2>
+                <p className="text-slate leading-relaxed">{copy}</p>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Container>
       </section>
 
-      <section className="bg-mist border-y border-navy/10">
-        <div className="mx-auto max-w-[1600px] px-6 xl:px-10 py-14 grid sm:grid-cols-2 gap-8">
-          <Reveal className="flex items-start gap-4">
-            <Award size={32} className="text-orange-ink shrink-0" />
-            <div>
-              <h3 className="font-display font-bold uppercase text-lg text-navy mb-1">
-                Ghana Chamber of Shipping
-              </h3>
-              <p className="text-sm text-ink/70">
-                Registered member, associate member of the International
-                Chamber of Shipping.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={80} className="flex items-start gap-4">
-            <Award size={32} className="text-orange-ink shrink-0" />
-            <div>
-              <h3 className="font-display font-bold uppercase text-lg text-navy mb-1">
-                Ghana Ship Suppliers Association
-              </h3>
-              <p className="text-sm text-ink/70">Registered member.</p>
-            </div>
-          </Reveal>
-        </div>
+      <section className="py-20 lg:py-24 bg-mist">
+        <Container>
+          <SectionHeading kicker="Memberships" title="Recognised by Ghana's shipping bodies" />
+          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+            {MEMBERSHIPS.map((m) => (
+              <li key={m.name} className="bg-paper border border-line p-8 flex gap-6 items-start">
+                {m.logo && (
+                  <Image src={m.logo} alt="" width={570} height={480} className="h-14 w-auto shrink-0" />
+                )}
+                <div>
+                  <h3 className="text-lg font-semibold text-navy">{m.name}</h3>
+                  <p className="mt-1 text-slate">{m.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
       </section>
 
-      <section className="bg-navy text-white">
-        <Reveal className="mx-auto max-w-[1600px] px-6 xl:px-10 py-16 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl max-w-xl leading-tight">
-            Experience the TSK difference for yourself
-          </h2>
-          <Link
-            href="/contact"
-            className="btn inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide px-8 py-4 hover:bg-white transition-colors whitespace-nowrap"
-          >
-            Get a Quote <ArrowRight size={18} />
-          </Link>
-        </Reveal>
-      </section>
+      <ContactBand />
     </>
   );
 }

@@ -10,22 +10,22 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <>
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-[1600px] px-6 xl:px-10 py-16 sm:py-20">
-          <p className="font-display uppercase tracking-[0.2em] text-orange font-semibold text-sm mb-3">
+      <section className="bg-mist border-b border-line">
+        <div className="mx-auto max-w-[1280px] px-6 py-12 sm:py-16">
+          <p className="text-sm font-semibold text-orange-ink mb-3">
             Legal
           </p>
-          <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl max-w-3xl leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-navy tracking-tight leading-[1.1] max-w-3xl">
             Disclaimer
           </h1>
-          <p className="mt-4 text-white/60 text-sm">Last updated: 25 November 2026</p>
+          <p className="mt-4 text-slate text-sm">Last updated: 25 November 2026</p>
         </div>
       </section>
 
       <section className="py-20 bg-paper">
-        <Reveal className="mx-auto max-w-3xl px-6 xl:px-10 space-y-10 text-ink/80 leading-relaxed">
+        <Reveal className="mx-auto max-w-3xl px-6 space-y-10 text-ink/85 leading-relaxed">
           <div>
-            <h2 className="font-display font-bold uppercase text-2xl text-navy mb-3">
+            <h2 className="text-xl font-semibold text-navy mb-3">
               1. General information only
             </h2>
             <p>
@@ -39,7 +39,7 @@ export default function DisclaimerPage() {
           </div>
 
           <div>
-            <h2 className="font-display font-bold uppercase text-2xl text-navy mb-3">
+            <h2 className="text-xl font-semibold text-navy mb-3">
               2. Accuracy of information
             </h2>
             <p>
@@ -52,7 +52,7 @@ export default function DisclaimerPage() {
           </div>
 
           <div>
-            <h2 className="font-display font-bold uppercase text-2xl text-navy mb-3">
+            <h2 className="text-xl font-semibold text-navy mb-3">
               3. No professional advice
             </h2>
             <p>
@@ -64,7 +64,7 @@ export default function DisclaimerPage() {
           </div>
 
           <div>
-            <h2 className="font-display font-bold uppercase text-2xl text-navy mb-3">
+            <h2 className="text-xl font-semibold text-navy mb-3">
               4. External links
             </h2>
             <p>
@@ -76,7 +76,7 @@ export default function DisclaimerPage() {
           </div>
 
           <div>
-            <h2 className="font-display font-bold uppercase text-2xl text-navy mb-3">
+            <h2 className="text-xl font-semibold text-navy mb-3">
               5. Limitation of liability
             </h2>
             <p>
@@ -88,7 +88,7 @@ export default function DisclaimerPage() {
           </div>
 
           <div>
-            <h2 className="font-display font-bold uppercase text-2xl text-navy mb-3">
+            <h2 className="text-xl font-semibold text-navy mb-3">
               6. Governing law
             </h2>
             <p>
@@ -98,14 +98,14 @@ export default function DisclaimerPage() {
           </div>
 
           <div>
-            <h2 className="font-display font-bold uppercase text-2xl text-navy mb-3">
+            <h2 className="text-xl font-semibold text-navy mb-3">
               7. Contact us
             </h2>
             <p>
               Questions about this Disclaimer can be sent to{" "}
               <a
                 href="mailto:info@tskservices.org.gh"
-                className="text-orange-ink font-semibold hover:text-navy"
+                className="text-navy font-medium underline underline-offset-4 hover:text-blue"
               >
                 info@tskservices.org.gh
               </a>

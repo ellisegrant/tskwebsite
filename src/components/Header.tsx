@@ -4,48 +4,71 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, Phone, Mail } from "lucide-react";
+import { Menu, X, Phone, Mail, Clock } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About us" },
   { href: "/services", label: "Services" },
   { href: "/industries", label: "Industries" },
   { href: "/why-tsk", label: "Why TSK" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/csr", label: "Sustainability" },
   { href: "/contact", label: "Contact" },
 ];
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(href + "/");
+}
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-navy/75 backdrop-blur-xl border-b border-white/10 supports-[backdrop-filter]:bg-navy/60">
-      <div className="mx-auto max-w-[1600px] px-6 xl:px-10">
-        <div className="flex items-center justify-between h-20">
-          <Link href="/" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
+    <header className="sticky top-0 z-50 bg-paper">
+      {/* Utility bar */}
+      <div className="hidden md:block bg-navy-deep text-white/80 text-[13px]">
+        <div className="mx-auto max-w-[1280px] px-6 h-9 flex items-center justify-between">
+          <p className="flex items-center gap-2">
+            <Clock size={13} aria-hidden="true" />
+            Operations desk open 24 hours a day, 365 days a year
+          </p>
+          <div className="flex items-center gap-6">
+            <a href="tel:+233247487438" className="flex items-center gap-2 hover:text-white">
+              <Phone size={13} aria-hidden="true" /> +233 24 748 7438
+            </a>
+            <a href="mailto:info@tskservices.org.gh" className="flex items-center gap-2 hover:text-white">
+              <Mail size={13} aria-hidden="true" /> info@tskservices.org.gh
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main bar */}
+      <div className="border-b border-line">
+        <div className="mx-auto max-w-[1280px] px-6 h-[76px] flex items-center justify-between gap-8">
+          <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
             <Image
-              src="/images/logo-white.png"
+              src="/images/logo-navy.png"
               alt="TSK Services Limited"
-              width={150}
-              height={40}
-              className="h-8 w-auto sm:h-9"
+              width={765}
+              height={260}
+              className="h-10 w-auto"
               priority
             />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
+          <nav className="hidden lg:flex items-stretch h-full gap-8" aria-label="Primary">
             {NAV_LINKS.map((link) => {
-              const active =
-                pathname === link.href ||
-                (link.href !== "/" && pathname.startsWith(link.href + "/"));
+              const active = isActive(pathname, link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-sm font-semibold uppercase tracking-wide transition-colors ${
-                    active ? "text-orange" : "text-white/85 hover:text-white active:text-orange"
+                  className={`flex items-center text-[15px] font-medium border-b-2 -mb-px transition-colors ${
+                    active
+                      ? "text-navy border-orange"
+                      : "text-ink/80 border-transparent hover:text-navy hover:border-navy/30"
                   }`}
                 >
                   {link.label}
@@ -54,17 +77,15 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="hidden lg:block">
-            <Link
-              href="/contact"
-              className="btn inline-flex items-center gap-2 bg-orange text-navy font-display font-bold uppercase tracking-wide text-sm px-7 py-2.5 hover:bg-white transition-colors"
-            >
-              Get A Quote
-            </Link>
-          </div>
+          <Link
+            href="/contact"
+            className="hidden lg:inline-flex items-center bg-navy text-white text-[15px] font-medium px-5 py-2.5 rounded-sm hover:bg-navy-deep transition-colors"
+          >
+            Request a quote
+          </Link>
 
           <button
-            className="lg:hidden p-2 text-white active:text-orange"
+            className="lg:hidden p-2 -mr-2 text-navy"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -75,55 +96,48 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Kept mounted (not conditionally rendered) so aria-controls always
-          resolves to a real element, per the WAI-ARIA disclosure pattern. */}
-      <div
-        id="mobile-nav"
-        hidden={!open}
-        className="lg:hidden border-t border-white/10 bg-navy/95 backdrop-blur-xl"
-      >
-          <nav className="flex flex-col px-6 py-4">
-            <Link
-              href="/"
-              onClick={() => setOpen(false)}
-              className="py-3 font-display text-base font-bold uppercase tracking-wide border-b border-white/10 text-white"
-            >
-              Home
-            </Link>
-            {NAV_LINKS.map((link) => {
-              const active =
-                pathname === link.href ||
-                (link.href !== "/" && pathname.startsWith(link.href + "/"));
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={`py-3 font-display text-base font-bold uppercase tracking-wide border-b border-white/10 last:border-0 ${
-                    active ? "text-orange" : "text-white"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-            <div className="mt-4 pt-4 border-t border-white/10 flex flex-col gap-2 text-sm text-white/70">
-              <a href="tel:+233247487438" className="flex items-center gap-2">
-                <Phone size={14} /> +233 24 748 7438
-              </a>
-              <a href="mailto:info@tskservices.org.gh" className="flex items-center gap-2">
-                <Mail size={14} /> info@tskservices.org.gh
-              </a>
-            </div>
-            <Link
-              href="/contact"
-              onClick={() => setOpen(false)}
-              className="btn mt-4 inline-flex items-center justify-center bg-orange text-navy font-display font-bold uppercase tracking-wide text-sm px-6 py-3"
-            >
-              Get A Quote
-            </Link>
-          </nav>
+      {/* Kept mounted so aria-controls always resolves to a real element. */}
+      <div id="mobile-nav" hidden={!open} className="lg:hidden border-b border-line bg-paper">
+        <nav className="flex flex-col px-6 py-2" aria-label="Mobile">
+          <Link
+            href="/"
+            onClick={() => setOpen(false)}
+            className="py-3.5 text-base font-medium border-b border-line text-ink"
+          >
+            Home
+          </Link>
+          {NAV_LINKS.map((link) => {
+            const active = isActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                aria-current={active ? "page" : undefined}
+                className={`py-3.5 text-base font-medium border-b border-line ${
+                  active ? "text-navy" : "text-ink"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+          <div className="py-4 flex flex-col gap-2.5 text-sm text-slate">
+            <a href="tel:+233247487438" className="flex items-center gap-2">
+              <Phone size={14} aria-hidden="true" /> +233 24 748 7438
+            </a>
+            <a href="mailto:info@tskservices.org.gh" className="flex items-center gap-2">
+              <Mail size={14} aria-hidden="true" /> info@tskservices.org.gh
+            </a>
+          </div>
+          <Link
+            href="/contact"
+            onClick={() => setOpen(false)}
+            className="mb-4 inline-flex items-center justify-center bg-navy text-white font-medium px-6 py-3 rounded-sm"
+          >
+            Request a quote
+          </Link>
+        </nav>
       </div>
     </header>
   );
