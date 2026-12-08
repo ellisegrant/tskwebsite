@@ -28,9 +28,8 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "w-full bg-paper border border-navy/20 px-4 py-3 text-ink placeholder:text-ink/40 focus:outline-none focus:border-orange transition-colors";
-  const labelClass =
-    "block font-display font-semibold uppercase text-xs tracking-[0.15em] text-navy/60 mb-1.5";
+    "w-full bg-paper border border-[#b9bdca] rounded-sm px-4 py-3 text-ink placeholder:text-ink/40 focus:border-navy transition-colors";
+  const labelClass = "block text-sm font-semibold text-ink mb-1.5";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
@@ -113,9 +112,9 @@ export default function ContactForm() {
       </div>
       <button
         type="submit"
-        className="btn inline-flex items-center gap-2 bg-navy text-white font-display font-bold uppercase tracking-wide px-8 py-4 hover:bg-navy-deep transition-colors"
+        className="inline-flex items-center gap-2 bg-navy text-white font-medium px-6 py-3 rounded-sm hover:bg-navy-deep transition-colors"
       >
-        Send Message <Send size={18} />
+        Send message <Send size={16} aria-hidden="true" />
       </button>
     </form>
   );

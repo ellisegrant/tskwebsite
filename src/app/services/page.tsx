@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import Reveal from "@/components/Reveal";
+import Image from "next/image";
+import { Container, PageHeader, ContactBand, TextLink, BulletList } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -11,77 +10,76 @@ export const metadata: Metadata = {
 
 const SERVICES = [
   {
-    n: "01",
-    title: "Supply",
-    copy: "Quality-assured marine, offshore and industrial supplies, delivered to vessels, rigs and sites — from marine fuels and lubricants to PPE, tools and spare parts.",
+    title: "Marine & industrial supply",
+    copy: "Quality-assured marine, offshore and industrial supplies, delivered to vessels, rigs and sites.",
+    highlights: [
+      "Marine fuels, bunkers and lubricants",
+      "Provisions, dry stores and galley supplies",
+      "PPE, tools, spares and industrial consumables",
+      "Urgent, rapid-response delivery",
+    ],
     href: "/services/supply",
+    image: "/images/supply-warehouse.jpg",
+    alt: "Forklift moving stock in a supply warehouse",
   },
   {
-    n: "02",
-    title: "Shipping and Logistics",
-    copy: "Customised freight solutions by sea, land and air, with customs support, cargo handling and tracking from supplier to final destination.",
+    title: "Shipping & logistics",
+    copy: "Freight solutions by sea, land and air, managed from supplier to final destination.",
+    highlights: [
+      "FCL, LCL, break-bulk and project cargo",
+      "Air freight for time-critical shipments",
+      "Port-to-site haulage across Ghana and the region",
+      "Customs clearance support and tracking",
+    ],
     href: "/services/shipping",
+    image: "/images/hero-ship.jpg",
+    alt: "Container vessel being loaded at port",
   },
   {
-    n: "03",
-    title: "Inspection Services",
-    copy: "Cargo and ship inspection for shipowners, charterers, traders and agents — with clear, qualified reports every party can rely on.",
+    title: "Cargo & ship inspection",
+    copy: "Independent inspection for shipowners, charterers, traders and agents, with clear written reports.",
+    highlights: [
+      "Draft surveys and bulk cargo inspection",
+      "On-hire and off-hire condition surveys",
+      "Bunker quantity surveys",
+      "Sampling, sealing and quality determination",
+    ],
     href: "/services/inspection",
+    image: "/images/inspection-dock.jpg",
+    alt: "Inspector examining a vessel's hull at the dock",
   },
 ];
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-[1600px] px-6 xl:px-10 py-16 sm:py-20">
-          <p className="font-display uppercase tracking-[0.25em] text-orange font-semibold text-sm mb-3">
-            Services
-          </p>
-          <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl max-w-3xl leading-tight">
-            Supply. Shipping. Inspection.
-          </h1>
-          <p className="mt-5 text-white/75 max-w-xl text-lg">
-            Global experience in providing solutions across different
-            domains &mdash; everything from sourcing to final delivery to
-            independent verification.
-          </p>
-        </div>
+      <PageHeader
+        title="Our services"
+        intro="Sourcing, freight and independent verification from one provider, so a single team is accountable from the first request to the final report."
+        crumbs={[{ label: "Services" }]}
+      />
+
+      <section className="py-20 lg:py-24">
+        <Container className="space-y-20 lg:space-y-28">
+          {SERVICES.map((s, i) => (
+            <article key={s.href} className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
+              <div className={`relative aspect-[3/2] ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                <Image src={s.image} alt={s.alt} fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+              </div>
+              <div>
+                <h2 className="text-3xl font-semibold text-navy tracking-tight">{s.title}</h2>
+                <p className="mt-4 text-lg text-slate leading-relaxed">{s.copy}</p>
+                <BulletList items={s.highlights} className="mt-6" />
+                <TextLink href={s.href} className="mt-8">
+                  {s.title} in detail
+                </TextLink>
+              </div>
+            </article>
+          ))}
+        </Container>
       </section>
 
-      <section className="py-20 bg-paper">
-        <div className="mx-auto max-w-[1600px] px-6 xl:px-10">
-          <div className="border-t border-navy/15">
-            {SERVICES.map(({ n, title, copy, href }, i) => (
-              <Reveal key={n} delay={i * 90}>
-                <Link
-                  href={href}
-                  className="group grid sm:grid-cols-[100px_1fr_auto] items-center gap-6 sm:gap-10 py-12 border-b border-navy/15 hover:bg-mist transition-colors px-2 -mx-2"
-                >
-                  <span className="relative inline-flex items-center justify-center">
-                    <span className="absolute inset-0 bg-navy/5 group-hover:bg-orange/15 transition-colors" />
-                    <span className="relative font-display text-4xl font-extrabold text-navy py-3">
-                      {n}
-                    </span>
-                  </span>
-                  <div>
-                    <h2 className="font-display font-bold uppercase text-2xl sm:text-3xl text-navy mb-2">
-                      {title}
-                    </h2>
-                    <p className="text-ink/65 leading-relaxed max-w-2xl">
-                      {copy}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    size={28}
-                    className="hidden sm:block text-navy/30 group-hover:text-orange-ink group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"
-                  />
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ContactBand />
     </>
   );
 }

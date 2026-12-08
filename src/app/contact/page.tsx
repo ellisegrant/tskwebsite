@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Phone, Mail, Globe, MapPin, Clock } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
-import Reveal from "@/components/Reveal";
+import { Container, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -9,114 +8,82 @@ export const metadata: Metadata = {
     "Get in touch with TSK Services Limited — 6th Floor, B Wing, TDC Towers, Tema Community 2, Ghana. Open 24 hours a day, 365 days a year.",
 };
 
+const DETAILS = [
+  {
+    label: "Telephone",
+    value: (
+      <>
+        <a href="tel:+233247487438" className="block hover:text-navy hover:underline underline-offset-4">
+          +233 24 748 7438
+        </a>
+        <a href="tel:+233596143779" className="block hover:text-navy hover:underline underline-offset-4">
+          +233 59 614 3779
+        </a>
+      </>
+    ),
+  },
+  {
+    label: "Email",
+    value: (
+      <a href="mailto:info@tskservices.org.gh" className="hover:text-navy hover:underline underline-offset-4">
+        info@tskservices.org.gh
+      </a>
+    ),
+  },
+  {
+    label: "Office",
+    value: (
+      <address className="not-italic">
+        6th Floor, B Wing, TDC Towers
+        <br />
+        Tema Community 2, Ghana
+      </address>
+    ),
+  },
+  { label: "Hours", value: "Operations desk open 24 hours a day, 365 days a year" },
+];
+
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-[1600px] px-6 xl:px-10 py-16 sm:py-20">
-          <p className="font-display uppercase tracking-[0.2em] text-orange font-semibold text-sm mb-3">
-            Contact
-          </p>
-          <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl max-w-3xl leading-tight">
-            Let&apos;s move, supply or inspect it together
-          </h1>
-        </div>
-      </section>
+      <PageHeader
+        title="Contact us"
+        intro="For quotations, operational requests or general enquiries, contact our operations desk or send us a message."
+        crumbs={[{ label: "Contact" }]}
+      />
 
-      <section className="py-20 bg-paper">
-        <div className="mx-auto max-w-[1600px] px-6 xl:px-10 grid lg:grid-cols-[0.9fr_1.1fr] gap-14">
-          <Reveal>
-            <h2 className="font-display font-extrabold uppercase text-3xl text-navy mb-8">
-              Get In Touch
-            </h2>
-            <ul className="border-t border-navy/15 mb-12">
-              <li className="flex items-start gap-4 py-5 border-b border-navy/15">
-                <Phone size={20} className="text-orange-ink shrink-0 mt-1" />
-                <div>
-                  <p className="font-display font-semibold uppercase text-xs tracking-[0.15em] text-navy/60 mb-1">
-                    Phone
-                  </p>
-                  <a href="tel:+233247487438" className="block text-ink/80 hover:text-navy">
-                    +233 24 748 7438
-                  </a>
-                  <a href="tel:+233596143779" className="block text-ink/80 hover:text-navy">
-                    +233 59 614 3779
-                  </a>
+      <section className="py-20 lg:py-24">
+        <Container className="grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <div>
+            <h2 className="text-2xl font-semibold text-navy mb-6">Contact details</h2>
+            <dl className="border-t border-line">
+              {DETAILS.map((d) => (
+                <div key={d.label} className="grid grid-cols-[110px_1fr] gap-4 py-5 border-b border-line">
+                  <dt className="text-sm font-semibold text-slate pt-0.5">{d.label}</dt>
+                  <dd className="text-ink">{d.value}</dd>
                 </div>
-              </li>
-              <li className="flex items-start gap-4 py-5 border-b border-navy/15">
-                <Mail size={20} className="text-orange-ink shrink-0 mt-1" />
-                <div>
-                  <p className="font-display font-semibold uppercase text-xs tracking-[0.15em] text-navy/60 mb-1">
-                    Email
-                  </p>
-                  <a
-                    href="mailto:info@tskservices.org.gh"
-                    className="text-ink/80 hover:text-navy"
-                  >
-                    info@tskservices.org.gh
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-4 py-5 border-b border-navy/15">
-                <Globe size={20} className="text-orange-ink shrink-0 mt-1" />
-                <div>
-                  <p className="font-display font-semibold uppercase text-xs tracking-[0.15em] text-navy/60 mb-1">
-                    Website
-                  </p>
-                  <span className="text-ink/80">tskservices.org.gh</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-4 py-5 border-b border-navy/15">
-                <MapPin size={20} className="text-orange-ink shrink-0 mt-1" />
-                <div>
-                  <p className="font-display font-semibold uppercase text-xs tracking-[0.15em] text-navy/60 mb-1">
-                    Office
-                  </p>
-                  <span className="text-ink/80">
-                    6th Floor, B Wing, TDC Towers, Tema Community 2, Ghana
-                  </span>
-                </div>
-              </li>
-              <li className="flex items-start gap-4 py-5 border-b border-navy/15">
-                <Clock size={20} className="text-orange-ink shrink-0 mt-1" />
-                <div>
-                  <p className="font-display font-semibold uppercase text-xs tracking-[0.15em] text-navy/60 mb-1">
-                    Hours
-                  </p>
-                  <span className="text-ink/80">
-                    Open 24 hours a day, 365 days a year
-                  </span>
-                </div>
-              </li>
-            </ul>
-
-            <div className="relative">
-              <div className="absolute -inset-3 border-2 border-orange -z-10 hidden sm:block" />
-              <div className="aspect-[4/3] w-full border border-navy/15 overflow-hidden">
-                <iframe
-                  title="TSK Services Limited location — TDC Towers, Tema"
-                  src="https://www.google.com/maps?q=TDC+Towers+Tema+Community+2+Ghana&output=embed"
-                  className="w-full h-full"
-                  style={{ border: 0 }}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
+              ))}
+            </dl>
+            <div className="mt-10 aspect-[4/3] w-full border border-line overflow-hidden">
+              <iframe
+                title="TSK Services Limited location — TDC Towers, Tema"
+                src="https://www.google.com/maps?q=TDC+Towers+Tema+Community+2+Ghana&output=embed"
+                className="w-full h-full"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={100} className="bg-mist p-8 sm:p-10">
-            <h2 className="font-display font-extrabold uppercase text-3xl text-navy mb-2">
-              Send Us A Message
-            </h2>
-            <p className="text-sm text-ink/60 mb-8">
-              Fill in the form and we&apos;ll get back to you as soon as
-              possible.
+          <div className="bg-mist border border-line p-8 sm:p-10 self-start">
+            <h2 className="text-2xl font-semibold text-navy">Send us a message</h2>
+            <p className="mt-2 mb-8 text-slate">
+              Complete the form and it will open a pre-filled email to our team.
             </p>
             <ContactForm />
-          </Reveal>
-        </div>
+          </div>
+        </Container>
       </section>
     </>
   );

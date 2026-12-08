@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------
+   Palette. Navy carries the brand; orange is a small accent only
+   (rules, active states, the odd highlight), never a fill for
+   large areas or every button.
+   ----------------------------------------------------------------*/
 :root {
   --color-navy: #010066;
   --color-navy-deep: #00003d;
@@ -8,12 +13,13 @@
   --color-orange: #fe9900;
   --color-orange-dark: #d97e00;
   /* WCAG AA-safe (4.79:1 on white) variant of the brand orange,
-     for text/icons on light backgrounds — the raw orange only
-     passes contrast on dark backgrounds. */
+     for text on light backgrounds. */
   --color-orange-ink: #a56300;
-  --color-ink: #0a0f1f;
+  --color-ink: #14182b;
+  --color-slate: #4a5068;
+  --color-line: #dde0e8;
   --color-paper: #ffffff;
-  --color-mist: #f5f6fa;
+  --color-mist: #f4f5f8;
 }
 
 @theme inline {
@@ -25,16 +31,12 @@
   --color-orange-dark: var(--color-orange-dark);
   --color-orange-ink: var(--color-orange-ink);
   --color-ink: var(--color-ink);
+  --color-slate: var(--color-slate);
+  --color-line: var(--color-line);
   --color-paper: var(--color-paper);
   --color-mist: var(--color-mist);
-  --font-display: var(--font-barlow-condensed);
-  --font-sans: var(--font-work-sans);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  --font-display: var(--font-plex-sans);
+  --font-sans: var(--font-plex-sans);
 }
 
 body {
@@ -52,24 +54,10 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
+select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--color-orange);
+  outline: 2px solid var(--color-blue);
   outline-offset: 2px;
-}
-
-/* ---------------------------------------------------------------
-   Component states (IBM Carbon convention: every interactive element
-   documents Enabled / Hover / Focus / Active / Disabled explicitly —
-   per-instance hover is set inline per component; this covers the
-   missing systemic Active/pressed state for every brand button at
-   once, rather than hand-editing each one).
-   ----------------------------------------------------------------*/
-a.clip-chevron:active,
-button.clip-chevron:active,
-a.btn:active,
-button.btn:active {
-  transform: scale(0.97);
-  filter: brightness(0.92);
 }
 
 button:disabled,
@@ -85,9 +73,9 @@ textarea:disabled {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--color-orange);
-  color: var(--color-navy);
-  font-weight: 700;
+  background: var(--color-navy);
+  color: #fff;
+  font-weight: 600;
   padding: 0.75rem 1.25rem;
   transition: top 0.15s ease;
 }
@@ -100,65 +88,3 @@ textarea:disabled {
   text-wrap: balance;
 }
 
-/* Keeps white hero text readable directly over bright video/photo
-   without needing a dark scrim layer on top of the footage. */
-.text-shadow-hero {
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), 0 8px 28px rgba(0, 0, 0, 0.45);
-}
-
-/* ---------------------------------------------------------------
-   Brand shape language — the TSK mark is three skewed parallelograms.
-   These utilities reuse that exact angle everywhere a rectangle would
-   otherwise appear (buttons, frames, badges) so the UI reads as this
-   brand's, not a generic template's.
-   ----------------------------------------------------------------*/
-.clip-chevron {
-  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
-}
-
-.clip-chevron-r {
-  /* mirrored, for shapes that should lean the other way */
-  clip-path: polygon(0 0, 92% 0, 100% 100%, 8% 100%);
-}
-
-/* For elements pinned flush to the viewport's right edge: only the
-   inner (left) edge gets the brand angle, the outer edge stays flat. */
-.clip-flag-left {
-  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
-}
-
-/* Infinite horizontal ticker, used by MarqueeTicker. Registered as a
-   utility so motion-safe:/motion-reduce: variants apply correctly. */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-33.333%);
-  }
-}
-
-@utility animate-marquee {
-  animation: marquee 22s linear infinite;
-}
-
-/* Duotone photography treatment (navy shadows → orange highlights),
-   defined once as an SVG filter in the root layout. */
-.duotone-photo {
-  filter: url(#tsk-duotone);
-}
-
-/* Scroll-reveal: content is visible by default (no JS / reduced-motion
-   / no-IntersectionObserver fallback), then this class hides it just
-   before JS reveals it on intersection. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
