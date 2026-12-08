@@ -4,13 +4,6 @@ import { ArrowRight } from "lucide-react";
 import HeroVideoCarousel, { HeroStaticFallback } from "@/components/HeroVideoCarousel";
 import { SectionHeading, ContactBand } from "@/components/ui";
 
-const FACTS = [
-  { value: "5+", label: "Years in operation" },
-  { value: "24/7", label: "Operations desk, 365 days a year" },
-  { value: "3", label: "Integrated service lines" },
-  { value: "9", label: "Industries served" },
-];
-
 const SERVICES = [
   {
     title: "Marine & industrial supply",
@@ -32,6 +25,25 @@ const SERVICES = [
     href: "/services/inspection",
     image: "/images/inspection-dock.jpg",
     alt: "Inspector examining a vessel's hull at the dock",
+  },
+];
+
+const PROCESS = [
+  {
+    title: "Understand the requirement",
+    copy: "We confirm what is needed, where and by when, and recommend a cost-effective, fit-for-purpose solution.",
+  },
+  {
+    title: "Source and plan",
+    copy: "We source from trusted manufacturers and plan the freight, documentation and customs steps.",
+  },
+  {
+    title: "Deliver and coordinate",
+    copy: "We coordinate delivery to the vessel, rig or site and keep you updated throughout.",
+  },
+  {
+    title: "Verify and report",
+    copy: "Where required, independent inspection confirms quantity and condition, with a clear written report.",
   },
 ];
 
@@ -86,25 +98,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* KEY FACTS */}
-      <section aria-label="TSK at a glance" className="border-b border-line">
-        <dl className="mx-auto max-w-[1280px] px-6 grid grid-cols-2 lg:grid-cols-4">
-          {FACTS.map((f, i) => (
-            <div
-              key={f.label}
-              className={`flex flex-col-reverse justify-end py-8 lg:py-10 px-4 first:pl-0 lg:px-8 ${
-                i > 0 ? "lg:border-l border-line" : ""
-              } ${i % 2 === 1 ? "border-l border-line lg:border-l" : ""} ${
-                i >= 2 ? "border-t lg:border-t-0 border-line" : ""
-              } ${i === 2 ? "pl-0 lg:pl-8" : ""}`}
-            >
-              <dt className="mt-1.5 text-slate">{f.label}</dt>
-              <dd className="text-4xl font-semibold text-navy tracking-tight">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       {/* INTRODUCTION */}
       <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-6 grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-20">
@@ -115,9 +108,8 @@ export default function Home() {
           <div className="text-lg text-slate leading-relaxed space-y-5">
             <p>
               TSK Services Limited is an integrated supply, shipping and inspection
-              company based in Ghana, with more than five years in operation and
-              clients across West Africa. We serve the maritime, oil and gas, mining
-              and industrial sectors.
+              company based in Tema, Ghana, serving clients across West Africa. We
+              work with the maritime, oil and gas, mining and industrial sectors.
             </p>
             <p>
               Working with one provider means one point of contact, one set of
@@ -175,8 +167,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* INDUSTRIES */}
+      {/* HOW WE WORK */}
       <section className="py-20 lg:py-28">
+        <div className="mx-auto max-w-[1280px] px-6">
+          <SectionHeading
+            kicker="How we work"
+            title="One team from request to report"
+            intro="Every engagement is handled by a single team, so responsibility stays clear at each stage."
+          />
+          <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map((p) => (
+              <li key={p.title} className="border-t-2 border-navy pt-6">
+                <h3 className="text-lg font-semibold text-navy mb-3">{p.title}</h3>
+                <p className="text-slate leading-relaxed">{p.copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* INDUSTRIES */}
+      <section className="py-20 lg:py-28 bg-mist">
         <div className="mx-auto max-w-[1280px] px-6 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
             <SectionHeading kicker="Industries" title="Sectors we support" />
@@ -202,7 +213,7 @@ export default function Home() {
       </section>
 
       {/* SUSTAINABILITY */}
-      <section className="bg-mist">
+      <section className="border-b border-line">
         <div className="mx-auto max-w-[1280px] grid lg:grid-cols-2">
           <div className="relative min-h-[320px] lg:min-h-[520px]">
             <Image
@@ -234,7 +245,7 @@ export default function Home() {
       </section>
 
       {/* MEMBERSHIPS */}
-      <section aria-label="Memberships" className="border-b border-line">
+      <section aria-label="Memberships" className="bg-mist">
         <div className="mx-auto max-w-[1280px] px-6 py-10 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-12">
           <p className="text-sm font-semibold text-slate shrink-0">Memberships</p>
           <div className="flex items-center gap-4">

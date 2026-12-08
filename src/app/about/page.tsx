@@ -89,8 +89,8 @@ export default function AboutPage() {
             <div className="mt-6 text-lg text-slate leading-relaxed space-y-5">
               <p>
                 TSK Services Limited is a one-stop integrated supply, shipping and
-                inspection services company based in Ghana, with more than five
-                years in operation and a footprint across West Africa.
+                inspection services company based in Tema, Ghana, serving clients
+                across West Africa.
               </p>
               <p>
                 We combine industry expertise, a strong local network and rigorous
@@ -115,7 +115,7 @@ export default function AboutPage() {
       <section className="py-20 lg:py-28 bg-mist">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <SectionHeading kicker="What we do" title="Three integrated service lines" />
+            <SectionHeading kicker="What we do" title="Integrated service lines" />
             <TextLink href="/services">View all services</TextLink>
           </div>
           <div className="grid gap-px bg-line border border-line md:grid-cols-3">
