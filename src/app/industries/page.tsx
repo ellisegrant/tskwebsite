@@ -59,7 +59,11 @@ export default function IndustriesPage() {
         <Container>
           <div className="grid gap-px bg-line border border-line sm:grid-cols-2 lg:grid-cols-3">
             {INDUSTRIES.map(({ title, copy }) => (
-              <div key={title} className="bg-paper p-8">
+              <div
+                key={title}
+                id={title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+                className="bg-paper p-8 scroll-mt-40"
+              >
                 <h2 className="text-xl font-semibold text-navy mb-3">{title}</h2>
                 <p className="text-slate leading-relaxed">{copy}</p>
               </div>
