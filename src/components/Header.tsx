@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Menu, X, Phone, Mail, Clock, ChevronDown } from "lucide-react";
 
 const SERVICE_LINKS = [
@@ -164,12 +164,12 @@ export default function Header() {
                   </button>
                   <div
                     id="services-menu"
-                    hidden={!servicesOpen}
-                    className="absolute left-[-1.5rem] top-full w-[380px] bg-paper border border-line shadow-[0_12px_32px_rgba(10,15,31,0.12)] py-3"
+                    data-open={servicesOpen}
+                    className="curtain absolute left-[-1.5rem] top-full w-[380px] bg-paper border border-line border-t-2 border-t-navy shadow-[0_12px_32px_rgba(10,15,31,0.12)] py-3"
                   >
                     <ul>
-                      {SERVICE_LINKS.map((s) => (
-                        <li key={s.href}>
+                      {SERVICE_LINKS.map((s, i) => (
+                        <li key={s.href} className="curtain-item" style={{ "--i": i } as CSSProperties}>
                           <Link
                             href={s.href}
                             aria-current={pathname === s.href ? "page" : undefined}
@@ -181,7 +181,10 @@ export default function Header() {
                         </li>
                       ))}
                     </ul>
-                    <div className="mx-6 mt-2 pt-3 border-t border-line">
+                    <div
+                      className="curtain-item mx-6 mt-2 pt-3 border-t border-line"
+                      style={{ "--i": SERVICE_LINKS.length } as CSSProperties}
+                    >
                       <Link href="/services" className="text-sm font-medium text-navy hover:underline underline-offset-4">
                         All services overview
                       </Link>
@@ -212,20 +215,28 @@ export default function Header() {
       </div>
 
       {/* Kept mounted so aria-controls always resolves to a real element. */}
-      <div id="mobile-nav" hidden={!open} className="lg:hidden border-b border-line bg-paper">
-        <nav className="flex flex-col px-6 py-2" aria-label="Mobile">
+      <div id="mobile-nav" data-open={open} className="curtain-flow lg:hidden">
+        <div>
+        <nav
+          className="flex flex-col px-6 py-2 border-b border-line bg-paper max-h-[calc(100dvh-76px)] overflow-y-auto"
+          aria-label="Mobile"
+        >
           <Link
             href="/"
             onClick={() => setOpen(false)}
-            className="py-3.5 text-base font-medium border-b border-line text-ink"
+            className="curtain-item py-3.5 text-base font-medium border-b border-line text-ink"
           >
             Home
           </Link>
-          {NAV_LINKS.map((link) => {
+          {NAV_LINKS.map((link, i) => {
             const active = isActive(pathname, link.href);
             const isServices = link.href === "/services";
             return (
-              <div key={link.href} className="border-b border-line">
+              <div
+                key={link.href}
+                className="curtain-item border-b border-line"
+                style={{ "--i": i + 1 } as CSSProperties}
+              >
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
@@ -253,7 +264,10 @@ export default function Header() {
               </div>
             );
           })}
-          <div className="py-4 flex flex-col gap-2.5 text-sm text-slate">
+          <div
+            className="curtain-item py-4 flex flex-col gap-2.5 text-sm text-slate"
+            style={{ "--i": NAV_LINKS.length + 1 } as CSSProperties}
+          >
             <a href="tel:+233247487438" className="flex items-center gap-2">
               <Phone size={14} aria-hidden="true" /> +233 24 748 7438
             </a>
@@ -264,11 +278,13 @@ export default function Header() {
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
-            className="mb-4 inline-flex items-center justify-center bg-navy text-white font-medium px-6 py-3 rounded-sm"
+            className="curtain-item mb-4 inline-flex items-center justify-center bg-navy text-white font-medium px-6 py-3 rounded-sm"
+            style={{ "--i": NAV_LINKS.length + 2 } as CSSProperties}
           >
             Request a quote
           </Link>
         </nav>
+        </div>
       </div>
     </header>
   );

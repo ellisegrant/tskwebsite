@@ -88,3 +88,84 @@ textarea:disabled {
   text-wrap: balance;
 }
 
+/* ---------------------------------------------------------------
+   Curtain drop-downs. The panel is revealed top-to-bottom, like a
+   curtain being drawn down, and drawn back up when it closes.
+   `visibility` keeps a closed panel out of the tab order and away
+   from screen readers; its delay lets the closing animation finish.
+   ----------------------------------------------------------------*/
+:root {
+  --curtain-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Floating panel (desktop Services menu). */
+.curtain {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 260ms var(--curtain-ease),
+    visibility 0s linear 260ms;
+}
+
+.curtain[data-open="true"] {
+  /* Negative side/bottom insets leave room for the drop shadow. */
+  clip-path: inset(0 -40px -40px -40px);
+  visibility: visible;
+  transition:
+    clip-path 420ms var(--curtain-ease),
+    visibility 0s;
+}
+
+/* In-flow panel (mobile menu): animates its height so the page below
+   is pushed down smoothly instead of jumping. */
+.curtain-flow {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 300ms var(--curtain-ease),
+    visibility 0s linear 300ms;
+}
+
+.curtain-flow > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.curtain-flow[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 420ms var(--curtain-ease),
+    visibility 0s;
+}
+
+/* Items settle in just behind the curtain's edge. */
+.curtain-item {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+[data-open="true"] .curtain-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 300ms ease,
+    transform 300ms var(--curtain-ease);
+  transition-delay: calc(80ms + var(--i, 0) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain,
+  .curtain[data-open="true"],
+  .curtain-flow,
+  .curtain-flow[data-open="true"],
+  .curtain-item,
+  [data-open="true"] .curtain-item {
+    transition: none;
+  }
+}
+
