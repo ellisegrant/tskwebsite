@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Container, PageHeader, ContactBand, SectionHeading } from "@/components/ui";
+import { Container, PageHeader, ContactBand, SectionHeading, PhotoBand } from "@/components/ui";
+import { PHOTOS } from "@/data/photos";
 
 export const metadata: Metadata = {
   title: "Why TSK",
@@ -9,36 +10,18 @@ export const metadata: Metadata = {
 };
 
 const REASONS = [
-  {
-    title: "One provider for supply, shipping and inspection",
-    copy: "One point of contact manages the full chain, from sourcing to final delivery to independent verification.",
-  },
-  {
-    title: "Worldwide sourcing, local execution",
-    copy: "International sourcing backed by on-the-ground teams across Ghana and West Africa.",
-  },
-  {
-    title: "Ready stock",
-    copy: "Common marine, offshore and industrial items are held ready, so urgent needs don't wait on procurement cycles.",
-  },
-  {
-    title: "Fast fulfilment",
-    copy: "Rapid-response delivery to vessels, rigs and sites, planned around your deadline.",
-  },
-  {
-    title: "Quality-assured products",
-    copy: "Supplies are sourced from established manufacturers, so you can rely on what arrives.",
-  },
-  {
-    title: "Transparent pricing",
-    copy: "Clear, itemised costs and strict financial controls, without compromising on quality.",
-  },
+  { title: "One provider", copy: "Supply, shipping and inspection, one contact." },
+  { title: "Global sourcing, local teams", copy: "On the ground across Ghana and West Africa." },
+  { title: "Ready stock", copy: "Common items held ready for urgent needs." },
+  { title: "Fast fulfilment", copy: "Rapid delivery to vessels, rigs and sites." },
+  { title: "Quality assured", copy: "From established manufacturers only." },
+  { title: "Transparent pricing", copy: "Clear, itemised costs." },
 ];
 
 const MEMBERSHIPS = [
   {
     name: "Ghana Chamber of Shipping",
-    detail: "Registered member. The Chamber is an associate member of the International Chamber of Shipping.",
+    detail: "Registered member.",
     logo: "/images/ghana-chamber-logo.png",
   },
   {
@@ -52,8 +35,11 @@ export default function WhyTskPage() {
     <>
       <PageHeader
         title="Why clients choose TSK"
-        intro="What working with a single, accountable provider means in practice."
+        intro="One accountable provider, from request to report."
         crumbs={[{ label: "Why TSK" }]}
+        image={PHOTOS.temaContainerTerminal.src}
+        imageAlt={PHOTOS.temaContainerTerminal.alt}
+        credit={PHOTOS.temaContainerTerminal.credit}
       />
 
       <section className="py-20 lg:py-24">
@@ -68,6 +54,13 @@ export default function WhyTskPage() {
           </div>
         </Container>
       </section>
+
+      <PhotoBand
+        photo={PHOTOS.ghanaCargoTruck}
+        kicker="On the move"
+        title="Port to site, across Ghana"
+        align="right"
+      />
 
       <section className="py-20 lg:py-24 bg-mist">
         <Container>

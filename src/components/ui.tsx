@@ -132,7 +132,7 @@ export function TextLink({ href, children, className = "" }: { href: string; chi
 /** Closing contact band, the same on every page. */
 export function ContactBand({
   title = "Speak to our operations team",
-  text = "Tell us what you need supplied, moved or inspected. We respond to enquiries around the clock.",
+  text = "Tell us what you need supplied, moved or inspected.",
   cta = "Request a quote",
 }: {
   title?: string;
@@ -163,6 +163,52 @@ export function ContactBand({
           </Link>
         </div>
       </Container>
+    </section>
+  );
+}
+
+/**
+ * Full-width photo with a short headline over a dark gradient. Breaks up
+ * text-heavy pages; keep the copy to a line or two.
+ */
+export function PhotoBand({
+  photo,
+  kicker,
+  title,
+  text,
+  children,
+  align = "left",
+}: {
+  photo: Photo | { src: string; alt: string; credit?: undefined };
+  kicker?: string;
+  title: string;
+  text?: string;
+  children?: ReactNode;
+  align?: "left" | "right";
+}) {
+  const right = align === "right";
+  return (
+    <section className="relative text-white bg-navy-deep overflow-hidden">
+      <Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="100vw" />
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 ${
+          right
+            ? "bg-gradient-to-l from-navy-deep/90 via-navy-deep/55 to-navy-deep/10"
+            : "bg-gradient-to-r from-navy-deep/90 via-navy-deep/55 to-navy-deep/10"
+        }`}
+      />
+      <Container className={`relative py-24 sm:py-32 lg:py-40 flex ${right ? "justify-end" : ""}`}>
+        <div className="max-w-xl">
+          {kicker && <p className="text-sm font-semibold text-orange mb-3">{kicker}</p>}
+          <h2 className="text-3xl sm:text-[2.5rem] font-semibold leading-tight tracking-tight text-balance">{title}</h2>
+          {text && <p className="mt-4 text-lg text-white/85 leading-relaxed">{text}</p>}
+          {children}
+        </div>
+      </Container>
+      {photo.credit && (
+        <PhotoCredit credit={photo.credit} className="absolute bottom-2 right-3 text-white/70 [&_a:hover]:text-white" />
+      )}
     </section>
   );
 }
