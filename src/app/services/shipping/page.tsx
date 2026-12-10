@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container, PageHeader, ContactBand, SectionHeading, BulletList } from "@/components/ui";
+import { PHOTOS } from "@/data/photos";
 
 export const metadata: Metadata = {
   title: "Shipping & Logistics",
@@ -52,8 +53,9 @@ export default function ShippingPage() {
         title="Shipping & logistics"
         intro="We manage the journey from supplier to final destination by sea, air and land, so you can focus on running your operations."
         crumbs={[{ label: "Services", href: "/services" }, { label: "Shipping" }]}
-        image="/images/hero-ship.jpg"
-        imageAlt="Container vessel being loaded at port"
+        image={PHOTOS.temaContainerTerminal.src}
+        imageAlt={PHOTOS.temaContainerTerminal.alt}
+        credit={PHOTOS.temaContainerTerminal.credit}
       />
 
       <section className="py-20 lg:py-24">

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container, PageHeader, SectionHeading, TextLink, ContactBand, BulletList } from "@/components/ui";
+import LeaderPhoto from "@/components/LeaderPhoto";
+import { LEADERSHIP } from "@/data/leadership";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -61,12 +63,6 @@ const APPROACH = [
   },
 ];
 
-const LEADERSHIP = [
-  { name: "Lawrence Dogli", title: "Managing Director" },
-  { name: "Enoch Olua Kabutey", title: "Chief Executive Officer" },
-  { name: "Jonas Agyemang Larbi", title: "Operations Co-ordinator, Inspections" },
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -89,8 +85,8 @@ export default function AboutPage() {
             <div className="mt-6 text-lg text-slate leading-relaxed space-y-5">
               <p>
                 TSK Services Limited is a one-stop integrated supply, shipping and
-                inspection services company based in Ghana, with more than five
-                years in operation and a footprint across West Africa.
+                inspection services company based in Tema, Ghana, serving clients
+                across West Africa.
               </p>
               <p>
                 We combine industry expertise, a strong local network and rigorous
@@ -115,7 +111,7 @@ export default function AboutPage() {
       <section className="py-20 lg:py-28 bg-mist">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <SectionHeading kicker="What we do" title="Three integrated service lines" />
+            <SectionHeading kicker="What we do" title="Integrated service lines" />
             <TextLink href="/services">View all services</TextLink>
           </div>
           <div className="grid gap-px bg-line border border-line md:grid-cols-3">
@@ -159,9 +155,12 @@ export default function AboutPage() {
           </div>
           <ul className="grid gap-6 md:grid-cols-3">
             {LEADERSHIP.map((p) => (
-              <li key={p.name} className="bg-paper border border-line p-8">
-                <p className="text-xl font-semibold text-navy">{p.name}</p>
-                <p className="mt-1 text-slate">{p.title}</p>
+              <li key={p.name} className="bg-paper border border-line">
+                <LeaderPhoto leader={p} sizes="(min-width: 768px) 33vw, 100vw" />
+                <div className="p-8">
+                  <p className="text-xl font-semibold text-navy">{p.name}</p>
+                  <p className="mt-1 text-slate">{p.title}</p>
+                </div>
               </li>
             ))}
           </ul>

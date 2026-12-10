@@ -1,102 +1,69 @@
 import Image from "next/image";
 import Link from "next/link";
-
-const COLUMNS = [
-  {
-    title: "Services",
-    links: [
-      { href: "/services/supply", label: "Marine & industrial supply" },
-      { href: "/services/shipping", label: "Shipping & logistics" },
-      { href: "/services/inspection", label: "Cargo & ship inspection" },
-      { href: "/services", label: "All services" },
-    ],
-  },
-  {
-    title: "Industries",
-    links: [
-      { href: "/industries", label: "Maritime" },
-      { href: "/industries", label: "Oil & gas" },
-      { href: "/industries", label: "Mining" },
-      { href: "/industries", label: "All industries" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { href: "/about", label: "About us" },
-      { href: "/team", label: "Leadership" },
-      { href: "/csr", label: "Sustainability & Wonɔ" },
-      { href: "/why-tsk", label: "Why TSK" },
-      { href: "/faq", label: "FAQ" },
-    ],
-  },
-];
+import { ArrowRight } from "lucide-react";
+import { FOOTER_COLUMNS, LEGAL_LINKS } from "@/data/navigation";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-deep text-white/75 text-sm">
-      <div className="mx-auto max-w-[1280px] px-6 pt-16 pb-12 grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
-          <Image
-            src="/images/logo-white.png"
-            alt="TSK Services Limited"
-            width={765}
-            height={260}
-            className="h-10 w-auto mb-6"
-          />
-          <address className="not-italic leading-relaxed">
-            TSK Services Limited
-            <br />
-            6th Floor, B Wing, TDC Towers
-            <br />
-            Tema Community 2, Ghana
-          </address>
-          <dl className="mt-5 space-y-1.5">
-            <div className="flex gap-3">
-              <dt className="text-white/50 w-12">Tel</dt>
-              <dd className="flex flex-col">
-                <a href="tel:+233247487438" className="hover:text-white">+233 24 748 7438</a>
-                <a href="tel:+233596143779" className="hover:text-white">+233 59 614 3779</a>
-              </dd>
-            </div>
-            <div className="flex gap-3">
-              <dt className="text-white/50 w-12">Email</dt>
-              <dd>
-                <a href="mailto:info@tskservices.org.gh" className="hover:text-white">
-                  info@tskservices.org.gh
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        {COLUMNS.map((col) => (
-          <div key={col.title}>
-            <h2 className="text-white font-semibold mb-4">{col.title}</h2>
-            <ul className="space-y-2.5">
-              {col.links.map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="hover:text-white hover:underline underline-offset-4">
-                    {l.label}
+    <footer className="bg-paper border-t border-line text-ink">
+      <div className="mx-auto max-w-[1280px] px-6 pt-16 pb-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {FOOTER_COLUMNS.map((column, ci) => (
+          <div key={ci} className="space-y-10">
+            {column.map((group) => (
+              <div key={group.title}>
+                <h2 className="text-lg font-semibold text-ink pb-3 mb-4 border-b border-line">{group.title}</h2>
+                <ul className="space-y-2.5">
+                  {group.links.map((l) => (
+                    <li key={l.label}>
+                      <Link href={l.href} className="text-[15px] hover:text-navy hover:underline underline-offset-4">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                {group.viewAll && (
+                  <Link
+                    href={group.viewAll.href}
+                    className="mt-5 inline-flex items-center gap-1.5 text-[15px] hover:text-navy hover:underline underline-offset-4"
+                  >
+                    {group.viewAll.label} <ArrowRight size={14} aria-hidden="true" />
                   </Link>
-                </li>
-              ))}
-            </ul>
+                )}
+              </div>
+            ))}
           </div>
         ))}
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto max-w-[1280px] px-6 py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-[13px] text-white/50">
-          <p>
-            &copy; 2026 TSK Services Limited. Registered member of
-            the Ghana Ship Suppliers Association.
-          </p>
-          <nav aria-label="Legal" className="flex gap-5">
-            <Link href="/privacy" className="hover:text-white">Privacy</Link>
-            <Link href="/cookies" className="hover:text-white">Cookies</Link>
-            <Link href="/disclaimer" className="hover:text-white">Disclaimer</Link>
-          </nav>
+      <div className="border-t border-line">
+        <div className="mx-auto max-w-[1280px] px-6 py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <Image
+              src="/images/logo-navy.png"
+              alt="TSK Services Limited"
+              width={765}
+              height={260}
+              className="h-8 w-auto"
+            />
+            <p className="text-sm text-slate">
+              6th Floor, B Wing, TDC Towers, Tema Community 2, Ghana
+              <span className="hidden sm:inline"> · </span>
+              <br className="sm:hidden" />
+              <a href="tel:+233247487438" className="hover:text-navy">+233 24 748 7438</a>
+              {" · "}
+              <a href="mailto:info@tskservices.org.gh" className="hover:text-navy">info@tskservices.org.gh</a>
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 text-sm text-slate">
+            <p>&copy; 2026 TSK Services Limited</p>
+            <nav aria-label="Legal" className="flex gap-5">
+              {LEGAL_LINKS.map((l) => (
+                <Link key={l.href} href={l.href} className="hover:text-navy hover:underline underline-offset-4">
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
       </div>
     </footer>
