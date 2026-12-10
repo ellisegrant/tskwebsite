@@ -48,8 +48,8 @@ export const MAIN_NAV: NavItem[] = [
   {
     label: "Resources",
     children: [
-      { label: "News & updates", href: "/news" }, // planned
-      { label: "Insights", href: "/insights" }, // planned
+      { label: "News & updates", href: "/news" },
+      { label: "Insights", href: "/insights" },
       { label: "Company profile", href: "/company-profile" }, // planned
       { label: "FAQ", href: "/faq" },
     ],
@@ -130,9 +130,9 @@ export const FOOTER_COLUMNS: FooterGroup[][] = [
     {
       title: "Resources",
       links: [
-        { label: "News & updates", href: "/news" }, // planned
+        { label: "News & updates", href: "/news" },
         { label: "Industries we serve", href: "/industries" },
-        { label: "Insights", href: "/insights" }, // planned
+        { label: "Insights", href: "/insights" },
         { label: "FAQ", href: "/faq" },
       ],
     },
