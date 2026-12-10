@@ -32,13 +32,6 @@ const SERVICES = [
   },
 ];
 
-const PROCESS = [
-  { title: "Understand", copy: "What, where and by when." },
-  { title: "Source and plan", copy: "Trusted suppliers, freight and paperwork." },
-  { title: "Deliver", copy: "To the vessel, rig or site, with updates." },
-  { title: "Verify", copy: "Inspection and a written report." },
-];
-
 const INDUSTRIES = [
   "Maritime",
   "Oil & gas",
@@ -163,22 +156,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* HOW WE WORK */}
-      <section className="py-20 lg:py-28">
-        <div className="mx-auto max-w-[1280px] px-6">
-          <SectionHeading kicker="How we work" title="One team from request to report" />
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS.map((p, i) => (
-              <li key={p.title} className="border-t-2 border-navy pt-6">
-                <p className="text-sm font-semibold text-orange-ink mb-2">0{i + 1}</p>
-                <h3 className="text-lg font-semibold text-navy mb-2">{p.title}</h3>
-                <p className="text-slate">{p.copy}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
