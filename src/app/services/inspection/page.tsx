@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, PageHeader, ContactBand, SectionHeading, BulletList } from "@/components/ui";
+import { Container, PageHeader, ContactBand, SectionHeading, BulletList, PhotoBand } from "@/components/ui";
+import { PHOTOS } from "@/data/photos";
 
 export const metadata: Metadata = {
   title: "Inspection Services",
@@ -28,11 +29,11 @@ const SHIP_INSPECTION = [
 ];
 
 const DELIVERABLES = [
-  { title: "Accurate quantities", copy: "Cargo quantities determined by recognised survey methods." },
-  { title: "Written report", copy: "A clear, structured report every party can work from." },
-  { title: "Photographic record", copy: "Supporting photographs of cargo, holds and condition." },
-  { title: "Timely reporting", copy: "Findings issued promptly so operations are not held up." },
-  { title: "Qualified surveyors", copy: "Inspections carried out by experienced, qualified personnel." },
+  "Accurate quantities",
+  "Written report",
+  "Photographic record",
+  "Timely findings",
+  "Qualified surveyors",
 ];
 
 export default function InspectionPage() {
@@ -40,7 +41,7 @@ export default function InspectionPage() {
     <>
       <PageHeader
         title="Cargo & ship inspection"
-        intro="Independent cargo and ship inspection for shipowners, charterers, traders and agents. Every job ends with a clear written report, so all parties work from the same facts."
+        intro="Independent surveys for shipowners, charterers, traders and agents."
         crumbs={[{ label: "Services", href: "/services" }, { label: "Inspection" }]}
         image="/images/inspection-dock.jpg"
         imageAlt="Inspector examining a vessel's hull at the dock"
@@ -62,23 +63,23 @@ export default function InspectionPage() {
         </Container>
       </section>
 
-      <section className="py-20 lg:py-24 bg-mist">
-        <Container>
-          <SectionHeading kicker="Deliverables" title="What you receive" />
-          <div className="mt-12 grid gap-px bg-line border border-line sm:grid-cols-2 lg:grid-cols-5">
-            {DELIVERABLES.map((d) => (
-              <div key={d.title} className="bg-paper p-6">
-                <h3 className="font-semibold text-navy mb-2">{d.title}</h3>
-                <p className="text-slate text-[15px] leading-relaxed">{d.copy}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <PhotoBand
+        photo={PHOTOS.takoradiContainerShip}
+        kicker="What you receive"
+        title="Every job ends with a clear written report"
+      >
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {DELIVERABLES.map((d) => (
+            <li key={d} className="border border-white/40 px-3 py-1.5 text-sm">
+              {d}
+            </li>
+          ))}
+        </ul>
+      </PhotoBand>
 
       <ContactBand
         title="Need a cargo or ship inspection?"
-        text="Tell us the vessel, port, cargo and the type of survey required, and we will confirm availability."
+        text="Tell us the vessel, port and cargo, and we'll confirm availability."
         cta="Book an inspection"
       />
     </>

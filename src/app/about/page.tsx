@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Container, PageHeader, SectionHeading, TextLink, ContactBand, BulletList } from "@/components/ui";
+import { Container, PageHeader, SectionHeading, TextLink, ContactBand, PhotoBand } from "@/components/ui";
 import { PHOTOS } from "@/data/photos";
 import LeaderPhoto from "@/components/LeaderPhoto";
 import { LEADERSHIP } from "@/data/leadership";
@@ -23,53 +23,32 @@ const COMPANY_FACTS = [
 const SERVICES = [
   {
     title: "Marine & industrial supply",
-    copy: "Marine fuels, lubricants, provisions, PPE, tools and spare parts, delivered to vessels, rigs and sites.",
     href: "/services/supply",
+    image: PHOTOS.ghanaFuelTanker.src,
+    alt: PHOTOS.ghanaFuelTanker.alt,
   },
   {
     title: "Shipping & logistics",
-    copy: "Freight by sea, land and air, with customs support, cargo handling and tracking to final destination.",
     href: "/services/shipping",
+    image: PHOTOS.ghanaCargoTruck.src,
+    alt: PHOTOS.ghanaCargoTruck.alt,
   },
   {
     title: "Cargo & ship inspection",
-    copy: "Independent cargo and ship inspection with clear, qualified written reports.",
     href: "/services/inspection",
+    image: "/images/inspection-dock.jpg",
+    alt: "Inspector examining a vessel's hull at the dock",
   },
 ];
 
-const APPROACH = [
-  {
-    title: "Innovation",
-    points: [
-      "Investment in sustainable supply and logistics infrastructure.",
-      "Sustainability built into the way we operate.",
-    ],
-  },
-  {
-    title: "Financial management",
-    points: [
-      "Flexible supply and payment arrangements to support client projects.",
-      "Strict, transparent financial management with clearly attributable costs.",
-      "Funds reviewed, tracked and allocated accurately and on time.",
-    ],
-  },
-  {
-    title: "Operational sustainability",
-    points: [
-      "Needs assessment to find the most cost-effective, fit-for-purpose solution.",
-      "Adherence to client, industry and regulatory policies.",
-      "Engagement with local communities, including local sourcing wherever possible.",
-    ],
-  },
-];
+const APPROACH = ["Innovation", "Transparent finances", "Responsible operations", "Local sourcing"];
 
 export default function AboutPage() {
   return (
     <>
       <PageHeader
         title="About TSK Services"
-        intro="An integrated supply, shipping and inspection company serving the maritime, oil and gas, mining and industrial sectors from Tema, Ghana."
+        intro="Supply, shipping and inspection from Tema, Ghana."
         crumbs={[{ label: "About us" }]}
         image={PHOTOS.lomePort.src}
         imageAlt={PHOTOS.lomePort.alt}
@@ -79,25 +58,11 @@ export default function AboutPage() {
       {/* OVERVIEW */}
       <section className="py-20 lg:py-28">
         <Container className="grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-20">
-          <div>
-            <SectionHeading
-              kicker="Company overview"
-              title="A trusted partner for end-to-end supply, logistics and inspection"
-            />
-            <div className="mt-6 text-lg text-slate leading-relaxed space-y-5">
-              <p>
-                TSK Services Limited is a one-stop integrated supply, shipping and
-                inspection services company based in Tema, Ghana, serving clients
-                across West Africa.
-              </p>
-              <p>
-                We combine industry expertise, a strong local network and rigorous
-                quality standards to simplify complex supply, shipping and
-                inspection requirements. Our aim is to provide dependable, tailored
-                solutions wherever and whenever our clients need them.
-              </p>
-            </div>
-          </div>
+          <SectionHeading
+            kicker="Company overview"
+            title="A trusted partner for supply, logistics and inspection"
+            intro="Local knowledge and strict quality standards, so complex jobs stay simple for our clients."
+          />
           <dl className="border-t border-line self-start">
             {COMPANY_FACTS.map((f) => (
               <div key={f.label} className="grid grid-cols-[130px_1fr] gap-4 py-4 border-b border-line">
@@ -113,40 +78,46 @@ export default function AboutPage() {
       <section className="py-20 lg:py-28 bg-mist">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <SectionHeading kicker="What we do" title="Integrated service lines" />
+            <SectionHeading kicker="What we do" title="Three service lines" />
             <TextLink href="/services">View all services</TextLink>
           </div>
-          <div className="grid gap-px bg-line border border-line md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             {SERVICES.map((s) => (
-              <Link key={s.href} href={s.href} className="group bg-paper p-8 hover:bg-blue-light/40 transition-colors">
-                <h3 className="text-xl font-semibold text-navy mb-3 group-hover:underline underline-offset-4">
+              <Link key={s.href} href={s.href} className="group relative block aspect-[4/3] overflow-hidden bg-navy-deep">
+                <Image
+                  src={s.image}
+                  alt={s.alt}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/20 to-transparent" />
+                <h3 className="absolute bottom-0 left-0 right-0 p-6 text-xl font-semibold text-white group-hover:underline underline-offset-4">
                   {s.title}
                 </h3>
-                <p className="text-slate leading-relaxed">{s.copy}</p>
               </Link>
             ))}
           </div>
+          <p className="mt-3 text-xs text-slate text-right">
+            Photos: JulianGrayscales and SAgbley, CC BY-SA 4.0, via Wikimedia Commons
+          </p>
         </Container>
       </section>
 
       {/* APPROACH */}
-      <section className="py-20 lg:py-28">
-        <Container>
-          <SectionHeading
-            kicker="Our approach"
-            title="Reducing risk and supporting sustainable operations"
-            intro="We aim to create a positive impact for our clients and for the communities, region and country we work in."
-          />
-          <div className="mt-14 grid gap-10 md:grid-cols-3">
-            {APPROACH.map((a) => (
-              <div key={a.title} className="border-t-2 border-navy pt-6">
-                <h3 className="text-xl font-semibold text-navy mb-5">{a.title}</h3>
-                <BulletList items={a.points} />
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <PhotoBand
+        photo={PHOTOS.takoradiHarbourAerial}
+        kicker="Our approach"
+        title="Lower risk for clients, real value for communities"
+      >
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {APPROACH.map((a) => (
+            <li key={a} className="border border-white/40 px-3 py-1.5 text-sm">
+              {a}
+            </li>
+          ))}
+        </ul>
+      </PhotoBand>
 
       {/* LEADERSHIP */}
       <section className="py-20 lg:py-28 bg-mist">
@@ -185,7 +156,7 @@ export default function AboutPage() {
             <SectionHeading
               kicker="Sustainability"
               title="The Wonɔ initiative"
-              intro="Our commitment to service at sea extends ashore. Wonɔ is our flagship ocean literacy programme, giving young people in Ghana's coastal communities the knowledge to look after the ocean their livelihoods depend on."
+              intro="Ocean literacy for young people in Ghana's coastal communities."
             />
             <TextLink href="/csr" className="mt-7">
               Read about Wonɔ

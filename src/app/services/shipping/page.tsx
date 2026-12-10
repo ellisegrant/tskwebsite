@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, PageHeader, ContactBand, SectionHeading, BulletList } from "@/components/ui";
+import { Container, PageHeader, ContactBand, SectionHeading, BulletList, PhotoBand } from "@/components/ui";
 import { PHOTOS } from "@/data/photos";
 
 export const metadata: Metadata = {
@@ -11,39 +11,27 @@ export const metadata: Metadata = {
 const FREIGHT_MODES = [
   {
     title: "Sea freight",
-    tag: "Cost-effective transport for bulk and heavy cargo.",
-    items: [
-      "Full container load (FCL) and less-than-container load (LCL)",
-      "Break-bulk and project cargo",
-      "Delivery to ports, vessels and offshore support bases",
-    ],
+    tag: "For bulk and heavy cargo.",
+    items: ["FCL and LCL", "Break-bulk and project cargo"],
   },
   {
     title: "Air freight",
-    tag: "Speed when time is critical.",
-    items: [
-      "Urgent and time-sensitive shipments",
-      "Emergency spares for vessels, rigs and mine sites",
-      "Options matched to your deadline and budget",
-    ],
+    tag: "When time is critical.",
+    items: ["Urgent shipments", "Emergency spares"],
   },
   {
     title: "Land freight",
-    tag: "Dependable transport across Ghana and the region.",
-    items: [
-      "Port-to-site and door-to-door delivery",
-      "Full-truck and part-load options",
-      "Delivery to mines, construction sites and industrial facilities",
-    ],
+    tag: "Across Ghana and the region.",
+    items: ["Port-to-site delivery", "Full and part loads"],
   },
 ];
 
 const SUPPORTING_SERVICES = [
-  { title: "Logistics planning", copy: "A shipping plan built around your cargo, timeline and budget." },
-  { title: "Customs clearance support", copy: "Documentation and coordination to keep cargo moving." },
-  { title: "Cargo handling and storage", copy: "Safe handling and warehousing where needed." },
-  { title: "Tracking and updates", copy: "Clear communication from pickup to delivery." },
-  { title: "Integrated supply and delivery", copy: "Source your supplies and ship them with one provider." },
+  "Logistics planning",
+  "Customs clearance",
+  "Cargo handling and storage",
+  "Tracking and updates",
+  "Supply and delivery in one",
 ];
 
 export default function ShippingPage() {
@@ -51,7 +39,7 @@ export default function ShippingPage() {
     <>
       <PageHeader
         title="Shipping & logistics"
-        intro="We manage the journey from supplier to final destination by sea, air and land, so you can focus on running your operations."
+        intro="Sea, air and land freight, from supplier to final destination."
         crumbs={[{ label: "Services", href: "/services" }, { label: "Shipping" }]}
         image={PHOTOS.temaContainerTerminal.src}
         imageAlt={PHOTOS.temaContainerTerminal.alt}
@@ -73,27 +61,24 @@ export default function ShippingPage() {
         </Container>
       </section>
 
-      <section className="py-20 lg:py-24 bg-mist">
-        <Container className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
-          <SectionHeading
-            kicker="Supporting services"
-            title="Everything around the move"
-            intro="The services that keep a shipment on schedule and fully documented."
-          />
-          <dl className="border-t border-line">
-            {SUPPORTING_SERVICES.map((s) => (
-              <div key={s.title} className="grid sm:grid-cols-[240px_1fr] gap-2 sm:gap-6 py-5 border-b border-line">
-                <dt className="font-semibold text-navy">{s.title}</dt>
-                <dd className="text-slate">{s.copy}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
+      <PhotoBand
+        photo={PHOTOS.ghanaCargoTruck}
+        kicker="Everything around the move"
+        title="Planned, cleared and tracked"
+        align="right"
+      >
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {SUPPORTING_SERVICES.map((s) => (
+            <li key={s} className="border border-white/40 px-3 py-1.5 text-sm">
+              {s}
+            </li>
+          ))}
+        </ul>
+      </PhotoBand>
 
       <ContactBand
         title="Have cargo that needs to move?"
-        text="Share the origin, destination, cargo details and timeline, and we will come back with options and a quote."
+        text="Send the origin, destination and cargo details for a quote."
         cta="Request a shipping quote"
       />
     </>

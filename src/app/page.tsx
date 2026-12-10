@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import HeroVideoCarousel, { HeroStaticFallback } from "@/components/HeroVideoCarousel";
-import { SectionHeading, ContactBand, PhotoCredit } from "@/components/ui";
+import { SectionHeading, ContactBand, PhotoCredit, PhotoBand } from "@/components/ui";
 import { PHOTOS, type Photo } from "@/data/photos";
 
 const SERVICES = [
   {
     title: "Marine & industrial supply",
-    copy: "Quality-assured supplies delivered to vessels, rigs and sites: marine fuels and lubricants, PPE, tools, provisions and spare parts.",
+    copy: "Fuels, provisions, PPE and spares delivered to vessels, rigs and sites.",
     href: "/services/supply",
     image: PHOTOS.ghanaFuelTanker.src,
     alt: PHOTOS.ghanaFuelTanker.alt,
@@ -16,7 +16,7 @@ const SERVICES = [
   },
   {
     title: "Shipping & logistics",
-    copy: "Freight by sea, land and air, with customs clearance, cargo handling and tracking from supplier to final destination.",
+    copy: "Sea, air and land freight, with customs support.",
     href: "/services/shipping",
     image: PHOTOS.lomePort.src,
     alt: PHOTOS.lomePort.alt,
@@ -24,7 +24,7 @@ const SERVICES = [
   },
   {
     title: "Cargo & ship inspection",
-    copy: "Independent inspection for shipowners, charterers, traders and agents, with clear, qualified reports every party can rely on.",
+    copy: "Independent surveys with clear written reports.",
     href: "/services/inspection",
     image: "/images/inspection-dock.jpg",
     alt: "Inspector examining a vessel's hull at the dock",
@@ -33,22 +33,10 @@ const SERVICES = [
 ];
 
 const PROCESS = [
-  {
-    title: "Understand the requirement",
-    copy: "We confirm what is needed, where and by when, and recommend a cost-effective, fit-for-purpose solution.",
-  },
-  {
-    title: "Source and plan",
-    copy: "We source from trusted manufacturers and plan the freight, documentation and customs steps.",
-  },
-  {
-    title: "Deliver and coordinate",
-    copy: "We coordinate delivery to the vessel, rig or site and keep you updated throughout.",
-  },
-  {
-    title: "Verify and report",
-    copy: "Where required, independent inspection confirms quantity and condition, with a clear written report.",
-  },
+  { title: "Understand", copy: "What, where and by when." },
+  { title: "Source and plan", copy: "Trusted suppliers, freight and paperwork." },
+  { title: "Deliver", copy: "To the vessel, rig or site, with updates." },
+  { title: "Verify", copy: "Inspection and a written report." },
 ];
 
 const INDUSTRIES = [
@@ -57,10 +45,7 @@ const INDUSTRIES = [
   "Mining",
   "Construction",
   "Manufacturing",
-  "Hospitality",
-  "Education",
-  "Healthcare",
-  "Government & public sector",
+  "Government",
 ];
 
 export default function Home() {
@@ -82,8 +67,7 @@ export default function Home() {
             One accountable partner for maritime and industrial operations in West Africa
           </h1>
           <p className="mt-6 text-lg text-white/85 max-w-2xl leading-relaxed">
-            From vessel supply to freight and independent inspection, TSK Services
-            supports shipowners, operators and project sites from our base in Tema, Ghana.
+            Supply, freight and inspection from Tema, Ghana.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
@@ -104,25 +88,30 @@ export default function Home() {
 
       {/* INTRODUCTION */}
       <section className="py-20 lg:py-28">
-        <div className="mx-auto max-w-[1280px] px-6 grid gap-10 lg:grid-cols-[5fr_6fr] lg:gap-20">
-          <SectionHeading
-            kicker="Who we are"
-            title="A single provider for supply, logistics and inspection"
-          />
-          <div className="text-lg text-slate leading-relaxed space-y-5">
-            <p>
-              TSK Services Limited is an integrated supply, shipping and inspection
-              company based in Tema, Ghana, serving clients across West Africa. We
-              work with the maritime, oil and gas, mining and industrial sectors.
-            </p>
-            <p>
-              Working with one provider means one point of contact, one set of
-              standards and clear accountability, from the first request through to
-              delivery or final report.
-            </p>
+        <div className="mx-auto max-w-[1280px] px-6 grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
+          <figure>
+            <div className="relative aspect-[4/3]">
+              <Image
+                src={PHOTOS.temaContainerTerminal.src}
+                alt={PHOTOS.temaContainerTerminal.alt}
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+              />
+            </div>
+            <figcaption>
+              <PhotoCredit credit={PHOTOS.temaContainerTerminal.credit} className="mt-2 text-slate text-right" />
+            </figcaption>
+          </figure>
+          <div>
+            <SectionHeading
+              kicker="Who we are"
+              title="One provider for supply, logistics and inspection"
+              intro="Based in Tema, serving West Africa. One contact, one standard, one team accountable."
+            />
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-navy font-medium hover:underline underline-offset-4"
+              className="mt-7 inline-flex items-center gap-2 text-navy font-medium hover:underline underline-offset-4"
             >
               About TSK <ArrowRight size={16} aria-hidden="true" />
             </Link>
@@ -180,16 +169,13 @@ export default function Home() {
       {/* HOW WE WORK */}
       <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-6">
-          <SectionHeading
-            kicker="How we work"
-            title="One team from request to report"
-            intro="Every engagement is handled by a single team, so responsibility stays clear at each stage."
-          />
-          <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS.map((p) => (
+          <SectionHeading kicker="How we work" title="One team from request to report" />
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map((p, i) => (
               <li key={p.title} className="border-t-2 border-navy pt-6">
-                <h3 className="text-lg font-semibold text-navy mb-3">{p.title}</h3>
-                <p className="text-slate leading-relaxed">{p.copy}</p>
+                <p className="text-sm font-semibold text-orange-ink mb-2">0{i + 1}</p>
+                <h3 className="text-lg font-semibold text-navy mb-2">{p.title}</h3>
+                <p className="text-slate">{p.copy}</p>
               </li>
             ))}
           </ol>
@@ -197,30 +183,21 @@ export default function Home() {
       </section>
 
       {/* INDUSTRIES */}
-      <section className="py-20 lg:py-28 bg-mist">
-        <div className="mx-auto max-w-[1280px] px-6 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
-          <div>
-            <SectionHeading kicker="Industries" title="Sectors we support" />
-            <p className="mt-5 text-lg text-slate leading-relaxed">
-              Our teams work to the operational, safety and regulatory requirements
-              of each sector we serve.
-            </p>
-            <Link
-              href="/industries"
-              className="mt-6 inline-flex items-center gap-2 text-navy font-medium hover:underline underline-offset-4"
-            >
-              Industries overview <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-line">
-            {INDUSTRIES.map((ind) => (
-              <li key={ind} className="border-b border-line py-4 pr-4 text-ink font-medium">
-                {ind}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <PhotoBand photo={PHOTOS.takoradiTugCargoShips} kicker="Industries" title="Sectors we support">
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {INDUSTRIES.map((ind) => (
+            <li key={ind} className="border border-white/40 px-3 py-1.5 text-sm">
+              {ind}
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/industries"
+          className="mt-8 inline-flex items-center gap-2 bg-white text-navy font-medium px-5 py-2.5 rounded-sm hover:bg-mist transition-colors"
+        >
+          All industries <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </PhotoBand>
 
       {/* SUSTAINABILITY */}
       <section className="border-b border-line">
@@ -237,13 +214,9 @@ export default function Home() {
           <div className="px-6 py-16 lg:px-16 lg:py-20 flex flex-col justify-center">
             <SectionHeading
               kicker="Sustainability"
-              title="The Wonɔ initiative: ocean literacy for coastal communities"
+              title="Wonɔ: ocean literacy for coastal schools"
+              intro="Teaching young people in Ghana's coastal communities to care for the ocean."
             />
-            <p className="mt-5 text-lg text-slate leading-relaxed">
-              Wonɔ is our flagship community programme. It gives young people in
-              Ghana&apos;s coastal communities the knowledge to understand and look
-              after the ocean their livelihoods depend on.
-            </p>
             <Link
               href="/csr"
               className="mt-7 inline-flex items-center gap-2 text-navy font-medium hover:underline underline-offset-4"

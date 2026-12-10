@@ -12,13 +12,8 @@ export const metadata: Metadata = {
 const SERVICES = [
   {
     title: "Marine & industrial supply",
-    copy: "Quality-assured marine, offshore and industrial supplies, delivered to vessels, rigs and sites.",
-    highlights: [
-      "Marine fuels, bunkers and lubricants",
-      "Provisions, dry stores and galley supplies",
-      "PPE, tools, spares and industrial consumables",
-      "Urgent, rapid-response delivery",
-    ],
+    copy: "Delivered to vessels, rigs and sites.",
+    highlights: ["Marine fuels and lubricants", "Provisions and stores", "PPE, tools and spares"],
     href: "/services/supply",
     image: PHOTOS.ghanaFuelTanker.src,
     alt: PHOTOS.ghanaFuelTanker.alt,
@@ -26,13 +21,8 @@ const SERVICES = [
   },
   {
     title: "Shipping & logistics",
-    copy: "Freight solutions by sea, land and air, managed from supplier to final destination.",
-    highlights: [
-      "FCL, LCL, break-bulk and project cargo",
-      "Air freight for time-critical shipments",
-      "Port-to-site haulage across Ghana and the region",
-      "Customs clearance support and tracking",
-    ],
+    copy: "From supplier to final destination.",
+    highlights: ["Sea, air and land freight", "Port-to-site haulage", "Customs support and tracking"],
     href: "/services/shipping",
     image: PHOTOS.ghanaCargoTruck.src,
     alt: PHOTOS.ghanaCargoTruck.alt,
@@ -40,13 +30,8 @@ const SERVICES = [
   },
   {
     title: "Cargo & ship inspection",
-    copy: "Independent inspection for shipowners, charterers, traders and agents, with clear written reports.",
-    highlights: [
-      "Draft surveys and bulk cargo inspection",
-      "On-hire and off-hire condition surveys",
-      "Bunker quantity surveys",
-      "Sampling, sealing and quality determination",
-    ],
+    copy: "Independent, with clear written reports.",
+    highlights: ["Draft and bulk cargo surveys", "On-hire and off-hire surveys", "Bunker quantity surveys"],
     href: "/services/inspection",
     image: "/images/inspection-dock.jpg",
     alt: "Inspector examining a vessel's hull at the dock",
@@ -59,7 +44,10 @@ export default function ServicesPage() {
     <>
       <PageHeader
         title="Our services"
-        intro="Sourcing, freight and independent verification from one provider, so a single team is accountable from the first request to the final report."
+        intro="Sourcing, freight and inspection from one accountable team."
+        image={PHOTOS.lomePort.src}
+        imageAlt={PHOTOS.lomePort.alt}
+        credit={PHOTOS.lomePort.credit}
         crumbs={[{ label: "Services" }]}
       />
 

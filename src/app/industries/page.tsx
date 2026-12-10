@@ -14,41 +14,41 @@ type Industry = { title: string; copy: string; photo?: Photo };
 const INDUSTRIES: Industry[] = [
   {
     title: "Maritime",
-    copy: "Vessel supply, bunkering, marine spares and port logistics for shipowners, charterers and agents operating along the West African coast.",
+    copy: "Vessel supply, bunkering, spares and port logistics.",
     photo: PHOTOS.takoradiTugCargoShips,
   },
   {
     title: "Oil and gas",
-    copy: "Sourcing and delivery of offshore equipment, PPE and rig supplies, backed by cargo and ship inspection.",
+    copy: "Offshore equipment, PPE and rig supplies, plus inspection.",
     photo: PHOTOS.takoradiHarbourAerial,
   },
   {
     title: "Mining",
-    copy: "Industrial consumables, tools and machinery delivered to mine sites, supported by a dependable land freight network.",
+    copy: "Consumables, tools and machinery to mine sites.",
   },
   {
     title: "Construction",
-    copy: "Port-to-site haulage and sourcing of materials, fasteners and site equipment, matched to your project timeline.",
+    copy: "Materials and site equipment, port to site.",
   },
   {
     title: "Manufacturing",
-    copy: "Supply of raw materials, components and industrial consumables to keep production lines running.",
+    copy: "Materials and consumables to keep lines running.",
   },
   {
     title: "Hospitality",
-    copy: "Provisions, dry stores and consumable supplies sourced and delivered for hotels and catering operations.",
+    copy: "Provisions and supplies for hotels and catering.",
   },
   {
     title: "Education",
-    copy: "Supply and logistics support for institutions, alongside our Wonɔ ocean literacy programme for schools.",
+    copy: "Supplies for institutions, and our Wonɔ programme.",
   },
   {
     title: "Healthcare",
-    copy: "Sourcing and delivery of supplies and equipment to keep healthcare facilities stocked and operational.",
+    copy: "Supplies and equipment for healthcare facilities.",
   },
   {
     title: "Government and public sector",
-    copy: "Procurement, logistics and inspection support for public sector projects and programmes.",
+    copy: "Procurement, logistics and inspection for public projects.",
   },
 ];
 
@@ -63,7 +63,7 @@ export default function IndustriesPage() {
     <>
       <PageHeader
         title="Industries we serve"
-        intro="We work to the operational, safety and regulatory requirements of each sector, from offshore operations to public sector programmes."
+        intro="Working to each sector’s safety and regulatory standards."
         crumbs={[{ label: "Industries" }]}
         image={PHOTOS.takoradiContainerShip.src}
         imageAlt={PHOTOS.takoradiContainerShip.alt}
