@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container, PageHeader, SectionHeading, TextLink, ContactBand, BulletList } from "@/components/ui";
+import { PHOTOS } from "@/data/photos";
 import LeaderPhoto from "@/components/LeaderPhoto";
 import { LEADERSHIP } from "@/data/leadership";
 
@@ -70,8 +71,9 @@ export default function AboutPage() {
         title="About TSK Services"
         intro="An integrated supply, shipping and inspection company serving the maritime, oil and gas, mining and industrial sectors from Tema, Ghana."
         crumbs={[{ label: "About us" }]}
-        image="/images/hero-ship.jpg"
-        imageAlt="Container vessel being loaded at port"
+        image={PHOTOS.lomePort.src}
+        imageAlt={PHOTOS.lomePort.alt}
+        credit={PHOTOS.lomePort.credit}
       />
 
       {/* OVERVIEW */}

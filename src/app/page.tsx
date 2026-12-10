@@ -2,22 +2,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import HeroVideoCarousel, { HeroStaticFallback } from "@/components/HeroVideoCarousel";
-import { SectionHeading, ContactBand } from "@/components/ui";
+import { SectionHeading, ContactBand, PhotoCredit } from "@/components/ui";
+import { PHOTOS, type Photo } from "@/data/photos";
 
 const SERVICES = [
   {
     title: "Marine & industrial supply",
     copy: "Quality-assured supplies delivered to vessels, rigs and sites: marine fuels and lubricants, PPE, tools, provisions and spare parts.",
     href: "/services/supply",
-    image: "/images/supply-warehouse.jpg",
-    alt: "Forklift moving stock in a TSK supply warehouse",
+    image: PHOTOS.ghanaFuelTanker.src,
+    alt: PHOTOS.ghanaFuelTanker.alt,
+    credit: PHOTOS.ghanaFuelTanker.credit,
   },
   {
     title: "Shipping & logistics",
     copy: "Freight by sea, land and air, with customs clearance, cargo handling and tracking from supplier to final destination.",
     href: "/services/shipping",
-    image: "/images/hero-ship.jpg",
-    alt: "Container vessel being loaded at port",
+    image: PHOTOS.lomePort.src,
+    alt: PHOTOS.lomePort.alt,
+    credit: PHOTOS.lomePort.credit,
   },
   {
     title: "Cargo & ship inspection",
@@ -25,6 +28,7 @@ const SERVICES = [
     href: "/services/inspection",
     image: "/images/inspection-dock.jpg",
     alt: "Inspector examining a vessel's hull at the dock",
+    credit: undefined as Photo["credit"] | undefined,
   },
 ];
 
@@ -150,6 +154,12 @@ export default function Home() {
                     sizes="(min-width: 768px) 33vw, 100vw"
                   />
                 </div>
+                {s.credit ? (
+                  <PhotoCredit credit={s.credit} className="relative z-10 px-7 pt-2 -mb-4 text-slate text-right" />
+                ) : (
+                  // Same height as a credit line, so card titles stay aligned.
+                  <p aria-hidden="true" className="pt-2 -mb-4 text-xs">&nbsp;</p>
+                )}
                 <div className="p-7 flex flex-col flex-1">
                   <h3 className="text-xl font-semibold text-navy mb-3">
                     <Link href={s.href} className="after:absolute after:inset-0 relative">

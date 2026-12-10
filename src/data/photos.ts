@@ -20,6 +20,8 @@ export type Photo = {
 
 const CC_BY_SA_2 = "https://creativecommons.org/licenses/by-sa/2.0/";
 const CC_BY_SA_3 = "https://creativecommons.org/licenses/by-sa/3.0/";
+const CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/";
+const CC0 = "https://creativecommons.org/publicdomain/zero/1.0/";
 
 export const PHOTOS = {
   temaContainerTerminal: {
@@ -62,6 +64,36 @@ export const PHOTOS = {
       license: "CC BY-SA 2.0",
       licenseUrl: CC_BY_SA_2,
       source: "https://commons.wikimedia.org/wiki/File:Takoradi_Oilfield_and_Harbour_2.jpg",
+    },
+  },
+  lomePort: {
+    src: "/images/lome-port.jpg",
+    alt: "Container cranes and stacked containers on the quay at the Port of Lomé, Togo",
+    credit: {
+      author: "Adoscam",
+      license: "CC0",
+      licenseUrl: CC0,
+      source: "https://commons.wikimedia.org/wiki/File:Port_de_Lom%C3%A9_01.jpg",
+    },
+  },
+  ghanaCargoTruck: {
+    src: "/images/ghana-cargo-truck.jpg",
+    alt: "A container truck on a highway in Ghana",
+    credit: {
+      author: "SAgbley",
+      license: "CC BY-SA 4.0",
+      licenseUrl: CC_BY_SA_4,
+      source: "https://commons.wikimedia.org/wiki/File:Cargo_Truck_5.jpg",
+    },
+  },
+  ghanaFuelTanker: {
+    src: "/images/ghana-fuel-tanker.jpg",
+    alt: "A fuel tanker truck on a road in Ghana",
+    credit: {
+      author: "JulianGrayscales",
+      license: "CC BY-SA 4.0",
+      licenseUrl: CC_BY_SA_4,
+      source: "https://commons.wikimedia.org/wiki/File:Truck_with_liquid_cargo.jpg",
     },
   },
 } satisfies Record<string, Photo>;

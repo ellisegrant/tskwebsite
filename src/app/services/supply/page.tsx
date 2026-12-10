@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container, PageHeader, ContactBand, SectionHeading } from "@/components/ui";
+import { PHOTOS } from "@/data/photos";
 
 export const metadata: Metadata = {
   title: "Supply Services",
@@ -57,8 +58,9 @@ export default function SupplyPage() {
         title="Marine & industrial supply"
         intro="Quality-assured supplies for vessels, rigs and project sites, sourced from established manufacturers and delivered on schedule."
         crumbs={[{ label: "Services", href: "/services" }, { label: "Supply" }]}
-        image="/images/supply-warehouse.jpg"
-        imageAlt="Forklift moving stock in a supply warehouse"
+        image={PHOTOS.ghanaFuelTanker.src}
+        imageAlt={PHOTOS.ghanaFuelTanker.alt}
+        credit={PHOTOS.ghanaFuelTanker.credit}
       />
 
       <section className="py-20 lg:py-24">

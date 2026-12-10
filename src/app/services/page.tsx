@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Container, PageHeader, ContactBand, TextLink, BulletList } from "@/components/ui";
+import { Container, PageHeader, ContactBand, TextLink, BulletList, PhotoCredit } from "@/components/ui";
+import { PHOTOS, type Photo } from "@/data/photos";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -19,8 +20,9 @@ const SERVICES = [
       "Urgent, rapid-response delivery",
     ],
     href: "/services/supply",
-    image: "/images/supply-warehouse.jpg",
-    alt: "Forklift moving stock in a supply warehouse",
+    image: PHOTOS.ghanaFuelTanker.src,
+    alt: PHOTOS.ghanaFuelTanker.alt,
+    credit: PHOTOS.ghanaFuelTanker.credit,
   },
   {
     title: "Shipping & logistics",
@@ -32,8 +34,9 @@ const SERVICES = [
       "Customs clearance support and tracking",
     ],
     href: "/services/shipping",
-    image: "/images/hero-ship.jpg",
-    alt: "Container vessel being loaded at port",
+    image: PHOTOS.ghanaCargoTruck.src,
+    alt: PHOTOS.ghanaCargoTruck.alt,
+    credit: PHOTOS.ghanaCargoTruck.credit,
   },
   {
     title: "Cargo & ship inspection",
@@ -47,6 +50,7 @@ const SERVICES = [
     href: "/services/inspection",
     image: "/images/inspection-dock.jpg",
     alt: "Inspector examining a vessel's hull at the dock",
+    credit: undefined as Photo["credit"] | undefined,
   },
 ];
 
@@ -63,9 +67,16 @@ export default function ServicesPage() {
         <Container className="space-y-20 lg:space-y-28">
           {SERVICES.map((s, i) => (
             <article key={s.href} className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
-              <div className={`relative aspect-[3/2] ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-                <Image src={s.image} alt={s.alt} fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
-              </div>
+              <figure className={i % 2 === 1 ? "lg:order-2" : ""}>
+                <div className="relative aspect-[3/2]">
+                  <Image src={s.image} alt={s.alt} fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+                </div>
+                {s.credit && (
+                  <figcaption>
+                    <PhotoCredit credit={s.credit} className="mt-2 text-slate text-right" />
+                  </figcaption>
+                )}
+              </figure>
               <div>
                 <h2 className="text-3xl font-semibold text-navy tracking-tight">{s.title}</h2>
                 <p className="mt-4 text-lg text-slate leading-relaxed">{s.copy}</p>
