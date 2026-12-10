@@ -3,6 +3,23 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Phone, Mail } from "lucide-react";
 import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
+import type { Photo } from "@/data/photos";
+
+/** Attribution line required by a photo's Creative Commons licence. */
+export function PhotoCredit({ credit, className = "" }: { credit: Photo["credit"]; className?: string }) {
+  return (
+    <p className={`text-xs ${className}`}>
+      Photo:{" "}
+      <a href={credit.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+        {credit.author}
+      </a>
+      ,{" "}
+      <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+        {credit.license}
+      </a>
+    </p>
+  );
+}
 
 /** Standard page width and side padding, shared by every section. */
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -20,6 +37,7 @@ export function PageHeader({
   image,
   imageAlt = "",
   meta,
+  credit,
 }: {
   title: string;
   intro?: ReactNode;
@@ -27,6 +45,7 @@ export function PageHeader({
   image?: string;
   imageAlt?: string;
   meta?: ReactNode;
+  credit?: Photo["credit"];
 }) {
   if (image) {
     return (
@@ -44,6 +63,9 @@ export function PageHeader({
           {intro && <div className="mt-5 text-lg text-white/85 max-w-2xl leading-relaxed">{intro}</div>}
           {meta}
         </Container>
+        {credit && (
+          <PhotoCredit credit={credit} className="absolute bottom-2 right-3 text-white/70 [&_a:hover]:text-white" />
+        )}
       </section>
     );
   }
